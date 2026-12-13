@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">ऑफ़लाइन सबटाइटल</string>
+    <string name="offline_captions_off">बंद</string>
+    <string name="offline_captions_auto">भाषा अपने आप पहचानें</string>
+    <string name="offline_captions_detected">अपने आप (%1$s)</string>
+    <string name="offline_captions_loading">सबटाइटल बनाए जा रहे हैं…</string>
+    <string name="offline_captions_failed">सबटाइटल नहीं बनाए जा सके। कोई भाषा चुनकर फिर से प्रयास करें।</string>
+
+    <string name="offline_languages">ऑफ़लाइन भाषाएँ</string>
+    <string name="offline_local">ऑडियो और टेक्स्ट इसी डिवाइस पर रहते हैं</string>
+    <string name="offline_storage">इंस्टॉल किए गए: %1$s · कतार में: %2$s</string>
+    <string name="offline_speech">बोली की पहचान</string>
+    <string name="offline_speech_tip">बोली पहचानने के पैक पहली बार इस्तेमाल करने पर अपने आप डाउनलोड हो जाते हैं। ऑफ़लाइन इस्तेमाल के लिए आप इन्हें यहाँ से भी डाउनलोड कर सकते हैं।</string>
+    <string name="offline_live_title">रिकॉर्ड करते समय टेक्स्ट दिखाएँ</string>
+    <string name="offline_live_summary">रिकॉर्डिंग को वॉइस संदेश के रूप में भेजें या उसकी जगह टेक्स्ट में बदलाव करके भेजें।</string>
+    <string name="offline_metered">भाषा पैक सिर्फ़ ऐसे नेटवर्क पर डाउनलोड करें जिनमें डेटा की कोई सीमा न हो</string>
+    <string name="offline_pending">कतार में · %1$s</string>
+    <string name="offline_downloading">डाउनलोड हो रहा है · %1$d%% · रोकने के लिए टैप करें</string>
+    <string name="offline_available">डाउनलोड करें · %1$s</string>
+    <string name="offline_installed">डाउनलोड हो गया · %1$s · हटाने के लिए टैप करें</string>
+    <string name="offline_paused">रुका हुआ है · फिर से शुरू करने के लिए टैप करें</string>
+    <string name="offline_failed">डाउनलोड विफल रहा · फिर से प्रयास करने के लिए टैप करें</string>
+    <string name="offline_remove">इस डिवाइस से %1$s हटाएँ?</string>
+    <string name="offline_detecting">भाषा पहचानी जा रही है…</string>
+    <string name="offline_fetching">%1$s डाउनलोड हो रहा है · %2$d%%</string>
+    <string name="offline_pack_failed">%1$s डाउनलोड नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर से प्रयास करें।</string>
+    <string name="offline_need_wifi">यह भाषा डाउनलोड करने के लिए ऐसे नेटवर्क से जुड़ें जिसमें डेटा की कोई सीमा न हो।</string>
+    <string name="offline_missing_language">%1$s के लिए बोली पहचानने की सुविधा उपलब्ध नहीं है।</string>
+    <string name="offline_unidentified">भाषा पहचानी नहीं जा सकी। भाषा खुद चुनें।</string>
+    <string name="offline_no_speech">बोले गए शब्द पहचाने नहीं जा सके। भाषा खुद चुनकर देखें।</string>
+
+    <string name="live_transcript_listening">सुन रहे हैं… बोलते समय दिखने वाला टेक्स्ट इसी डिवाइस पर रहता है।</string>
+    <string name="live_transcript_unavailable">बोलते समय टेक्स्ट नहीं दिखाया जा सकता। आप फिर भी ऑडियो रिकॉर्ड कर सकते हैं।</string>
+    <string name="voice_send_as_text">टेक्स्ट के रूप में भेजें</string>
+    <string name="voice_send_audio">ऑडियो भेजें</string>
+    <string name="voice_text_send_failed">टेक्स्ट नहीं भेजा जा सका। आपकी रिकॉर्डिंग अब भी उपलब्ध है।</string>
+
+
+    <string name="voice_transcribe">टेक्स्ट में बदलें</string>
+    <string name="voice_transcript_title">वॉइस संदेश का टेक्स्ट</string>
+    <string name="voice_transcript_collapse">टेक्स्ट समेटें</string>
+    <string name="voice_transcript_auto">भाषा पहचानें</string>
+    <string name="voice_transcript_detected">पहचानी गई भाषा: %1$s</string>
+    <string name="voice_transcript_downloading">वॉइस संदेश डाउनलोड हो रहा है…</string>
+    <string name="voice_transcript_running">इसी डिवाइस पर वॉइस संदेश को टेक्स्ट में बदला जा रहा है…</string>
+    <string name="voice_transcript_failed">इस वॉइस संदेश को टेक्स्ट में नहीं बदला जा सका।</string>
+</resources>

@@ -10,23 +10,18 @@ import kotlin.test.assertTrue
 /**
  * F1Whisper: the acceptance bar for the connection diagnostics, in test form.
  *
- * The report is what cracked the "app stuck DISCONNECTED" case. The user exported it *during* the
- * incident and it showed `csp state: DISCONNECTED` with every network probe OK, including a complete
- * CSP hello to the chat server. What it could not say was **why**, and that gap is what these tests
- * pin shut: given a DISCONNECTED connection with the latch set and nothing running, the report must
- * **name that as the cause** and must not read as merely "offline".
+ * Given a DISCONNECTED connection with the latch set and nothing running, the report must
+ * identify that condition even if every network probe succeeds.
  *
  * These run on the JVM with no Robolectric, because everything the section needs arrives through
  * [ConnectionDiagnosticsProvider]. Before this change the section reached through
  * `ThreemaApplication.requireServiceManager()` statics and could not be tested at all, which is why
  * the original three-line section shipped without anyone noticing it could not diagnose anything.
- *
- * Design: `.claude/tasks/connection-wedge-hardening-and-diagnostics.md` (task 6).
  */
 class ConnectionDiagnosticsSectionTest {
 
     /**
-     * The incident, reconstructed: a slot is held, the lifetime latch says a connection was started,
+     * A slot is held, the lifetime latch says a connection was started,
      * the connection reports DISCONNECTED, and nothing is running or being retried.
      */
     private fun wedgedSnapshot() = ConnectionDiagnosticsSnapshot(

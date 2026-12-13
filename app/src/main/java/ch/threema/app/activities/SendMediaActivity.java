@@ -920,15 +920,8 @@ public class SendMediaActivity extends ThreemaToolbarActivity implements
                             incomingMediaItem.setExifRotation((int) exifOrientation.getRotation());
                             incomingMediaItem.setExifFlip(exifOrientation.getFlip());
 
-                            // F1Whisper: an attached audio file (mp3, opus/ogg, m4a, mp4-audio, ...)
-                            // gets a trim timeline in the preview, just like a video. Re-classify it
-                            // as TYPE_AUDIO_FILE here, at the attach boundary -- regardless of whether
-                            // the picker classified it as TYPE_FILE (mp3/opus/flac) or TYPE_VOICEMESSAGE
-                            // (m4a/aac). This keeps the voice-recorder path (which builds its own
-                            // TYPE_VOICEMESSAGE item directly) and every other consumer untouched.
                             if (MimeUtil.isAttachedAudioFile(incomingMediaItem.getMimeType())) {
-                                incomingMediaItem.setType(TYPE_AUDIO_FILE);
-                                incomingMediaItem.setRenderingType(FileData.RENDERING_DEFAULT);
+                                incomingMediaItem.prepareAudioPreview();
                             }
 
                             if (MimeUtil.isVideoFile(incomingMediaItem.getMimeType())
@@ -937,7 +930,10 @@ public class SendMediaActivity extends ThreemaToolbarActivity implements
                                 MediaMetadataRetriever metaDataRetriever = new MediaMetadataRetriever();
                                 try {
                                     metaDataRetriever.setDataSource(ThreemaApplication.getAppContext(), incomingMediaItem.getUri());
-                                    incomingMediaItem.setDurationMs(Integer.parseInt(metaDataRetriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)));
+                                    long duration = Long.parseLong(metaDataRetriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION));
+                                    if (duration > 0) {
+                                        incomingMediaItem.setDurationMs(duration);
+                                    }
                                 } catch (Exception ignored) {
                                 } finally {
                                     try {

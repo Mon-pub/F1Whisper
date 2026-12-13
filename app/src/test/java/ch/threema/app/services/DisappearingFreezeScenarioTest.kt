@@ -6,19 +6,14 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
 /**
- * F1Whisper: end-to-end regression tests for the per-message disappearing timer, replaying the three reported scenarios
- * against the pure objects.
+ * F1Whisper: end-to-end regression tests for the per-message disappearing timer.
  *
  * Each side is a tiny in-test holder driven purely through [DisappearingFreezeDecision]: the sender advertises the timer
  * frozen on its own outgoing model, the message carries that value, and the recipient resolves what to freeze. No Android,
  * no mocks, no `ServiceManager`, so the whole decision runs on the JVM.
  *
- * The defect these replay: before this wave the recipient froze at ITS OWN conversation timer, read from its local
- * database at receive time, so a recipient could retroactively (and undetectably) cancel the sender's policy. Evidence in
- * `/tmp/oob/p2/debug_log.txt` — three texts froze at 300 s while `9d3d8a86491c8ac8` (line 4520), processed in the same
- * 06:46:24 burst immediately after the `0x85` OFF at lines 4404-4407, got no countdown at all.
- *
- * Design: `.claude/tasks/disappearing-per-message-timer-metadata.md`.
+ * Freezing at the recipient's local timer on arrival would let a later OFF control message cancel
+ * the sender's timer for earlier messages processed out of order.
  */
 class DisappearingFreezeScenarioTest {
 
@@ -65,7 +60,7 @@ class DisappearingFreezeScenarioTest {
     /** A content message in flight, carrying the sender's policy in its encrypted metadata. */
     private class SentMessage(val advertised: Int?)
 
-    // ---- (a) THE REPORTED BUG: a recipient's OFF, applied while offline, must rescue nothing. ----
+    // ---- (a) A recipient's OFF, applied while offline, must not affect the backlog. ----
 
     @Test
     fun `offline OFF does not un-time the backlog the peer already sent`() {
@@ -91,8 +86,7 @@ class DisappearingFreezeScenarioTest {
             assertEquals(
                 30,
                 bob.receive(message),
-                "backlog message ${index + 1} must freeze at alice's 30s despite bob's local OFF; " +
-                    "before this wave all three froze at OFF and were kept forever while alice believed they had expired",
+                "backlog message ${index + 1} must freeze at alice's 30s despite bob's local OFF",
             )
         }
     }
@@ -116,7 +110,7 @@ class DisappearingFreezeScenarioTest {
         )
     }
 
-    // ---- (b) THE ORDERING RACE observed at /tmp/oob/p2/debug_log.txt:4404-4520. ----
+    // ---- (b) Content and timer changes in the same burst. ----
 
     @Test
     fun `a message advertised at 300s freezes at 300s whether it is processed before or after the OFF control message`() {
@@ -125,8 +119,7 @@ class DisappearingFreezeScenarioTest {
         val message = alice.send()
         assertEquals(300, message.advertised, "alice must advertise the 300s frozen on her outgoing model")
 
-        // The same burst carries alice's content message and a 0x85 OFF. Queue position decided the
-        // outcome before this wave: a message processed after the OFF got no countdown at all.
+        // The same burst carries alice's content message and a 0x85 OFF. Either may arrive first.
         val processedBeforeTheOff = Peer().apply { setTimerLocally(300) }
         val processedAfterTheOff = Peer().apply {
             setTimerLocally(300)
@@ -141,8 +134,7 @@ class DisappearingFreezeScenarioTest {
         assertEquals(
             300,
             processedAfterTheOff.receive(message),
-            "processed AFTER the OFF: must STILL freeze at the advertised 300s — this is p2:4520, " +
-                "which previously got no countdown line at all because it landed after the 0x85 at p2:4404-4407",
+            "processed AFTER the OFF: must STILL freeze at the advertised 300s",
         )
         assertEquals(
             processedBeforeTheOff.receive(message),

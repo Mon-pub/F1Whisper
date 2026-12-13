@@ -5,7 +5,6 @@ import ch.threema.app.utils.QuoteUtil
 import ch.threema.base.utils.getThreemaLogger
 import ch.threema.domain.models.MessageId
 import ch.threema.domain.protocol.blob.BlobScope
-import ch.threema.domain.protocol.csp.messages.file.FileData
 import ch.threema.domain.protocol.csp.messages.fs.ForwardSecurityMode
 import ch.threema.domain.types.IdentityString
 import ch.threema.domain.types.MessageIdString
@@ -448,8 +447,7 @@ internal constructor(
 
     fun isDownloadedVoiceMessage(): Boolean =
         type == MessageType.FILE &&
-            MimeUtil.isAudioFile(fileData.getMimeType()) &&
-            fileData.renderingType == FileData.RENDERING_MEDIA &&
+            MimeUtil.isVoiceMessage(fileData) &&
             fileData.isDownloaded
 
     companion object {

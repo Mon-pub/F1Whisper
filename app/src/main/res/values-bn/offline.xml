@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">অফলাইন সাবটাইটেল</string>
+    <string name="offline_captions_off">বন্ধ</string>
+    <string name="offline_captions_auto">স্বয়ংক্রিয়ভাবে ভাষা শনাক্ত করুন</string>
+    <string name="offline_captions_detected">স্বয়ংক্রিয় (%1$s)</string>
+    <string name="offline_captions_loading">সাবটাইটেল তৈরি হচ্ছে…</string>
+    <string name="offline_captions_failed">সাবটাইটেল তৈরি করা যায়নি। একটি ভাষা বেছে নিয়ে আবার চেষ্টা করুন।</string>
+
+    <string name="offline_languages">অফলাইন ভাষা</string>
+    <string name="offline_local">অডিও ও লেখা এই ডিভাইসেই থাকে</string>
+    <string name="offline_storage">ইনস্টল করা হয়েছে: %1$s · অপেক্ষায়: %2$s</string>
+    <string name="offline_speech">কথা শনাক্তকরণ</string>
+    <string name="offline_speech_tip">প্রথমবার ব্যবহারের সময় কথা শনাক্ত করার প্যাকগুলো স্বয়ংক্রিয়ভাবে ডাউনলোড হয়। অফলাইনে ব্যবহারের জন্য এখান থেকেও সেগুলো ডাউনলোড করতে পারেন।</string>
+    <string name="offline_live_title">রেকর্ড করার সময় কথাগুলো লিখে দেখান</string>
+    <string name="offline_live_summary">রেকর্ডিংটি ভয়েস বার্তা হিসেবে পাঠান অথবা তার বদলে লেখাটি সম্পাদনা করে পাঠান।</string>
+    <string name="offline_metered">শুধু ডেটা ব্যবহারে সীমা নেই এমন নেটওয়ার্কে ভাষার প্যাক ডাউনলোড করুন</string>
+    <string name="offline_pending">অপেক্ষায় · %1$s</string>
+    <string name="offline_downloading">ডাউনলোড হচ্ছে · %1$d%% · সাময়িকভাবে থামাতে ট্যাপ করুন</string>
+    <string name="offline_available">ডাউনলোড করুন · %1$s</string>
+    <string name="offline_installed">ডাউনলোড হয়েছে · %1$s · সরাতে ট্যাপ করুন</string>
+    <string name="offline_paused">সাময়িকভাবে থামানো হয়েছে · আবার চালু করতে ট্যাপ করুন</string>
+    <string name="offline_failed">ডাউনলোড ব্যর্থ হয়েছে · আবার চেষ্টা করতে ট্যাপ করুন</string>
+    <string name="offline_remove">এই ডিভাইস থেকে %1$s সরাবেন?</string>
+    <string name="offline_detecting">ভাষা শনাক্ত করা হচ্ছে…</string>
+    <string name="offline_fetching">%1$s ডাউনলোড হচ্ছে · %2$d%%</string>
+    <string name="offline_pack_failed">%1$s ডাউনলোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="offline_need_wifi">এই ভাষা ডাউনলোড করতে এমন নেটওয়ার্কে সংযোগ করুন যেখানে ডেটা ব্যবহারে কোনো সীমা নেই।</string>
+    <string name="offline_missing_language">%1$s ভাষায় কথা শনাক্ত করার সুবিধা নেই।</string>
+    <string name="offline_unidentified">ভাষা শনাক্ত করা যায়নি। নিজে ভাষা বেছে নিন।</string>
+    <string name="offline_no_speech">কোনো কথা শনাক্ত করা যায়নি। নিজে ভাষা বেছে নিয়ে দেখুন।</string>
+
+    <string name="live_transcript_listening">শুনছি… কথা বলার সময় যে লেখা দেখা যায় তা এই ডিভাইসেই থাকে।</string>
+    <string name="live_transcript_unavailable">কথা বলার সময় লেখা দেখানো যাচ্ছে না। তবু আপনি অডিও রেকর্ড করতে পারবেন।</string>
+    <string name="voice_send_as_text">লেখা হিসেবে পাঠান</string>
+    <string name="voice_send_audio">অডিও পাঠান</string>
+    <string name="voice_text_send_failed">লেখাটি পাঠানো যায়নি। আপনার রেকর্ডিংটি এখনও আছে।</string>
+
+
+    <string name="voice_transcribe">লেখায় রূপান্তর করুন</string>
+    <string name="voice_transcript_title">ভয়েস বার্তার লিখিত রূপ</string>
+    <string name="voice_transcript_collapse">লেখা গুটিয়ে নিন</string>
+    <string name="voice_transcript_auto">ভাষা শনাক্ত করুন</string>
+    <string name="voice_transcript_detected">শনাক্ত করা ভাষা: %1$s</string>
+    <string name="voice_transcript_downloading">ভয়েস বার্তা ডাউনলোড হচ্ছে…</string>
+    <string name="voice_transcript_running">এই ডিভাইসেই কথাগুলো লেখায় রূপান্তর করা হচ্ছে…</string>
+    <string name="voice_transcript_failed">এই ভয়েস বার্তাটি লেখায় রূপান্তর করা যায়নি।</string>
+</resources>

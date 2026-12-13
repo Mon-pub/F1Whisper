@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">الترجمة النصية بدون إنترنت</string>
+    <string name="offline_captions_off">إيقاف</string>
+    <string name="offline_captions_auto">التعرّف على اللغة تلقائياً</string>
+    <string name="offline_captions_detected">تلقائي (%1$s)</string>
+    <string name="offline_captions_loading">جارٍ إنشاء الترجمة النصية…</string>
+    <string name="offline_captions_failed">تعذّر إنشاء الترجمة النصية. اختر لغة وحاول مرة أخرى.</string>
+
+    <string name="offline_languages">اللغات المتاحة بدون إنترنت</string>
+    <string name="offline_local">يبقى الصوت والنص على هذا الجهاز</string>
+    <string name="offline_storage">المثبّت: %1$s · في قائمة الانتظار: %2$s</string>
+    <string name="offline_speech">التعرّف على الكلام</string>
+    <string name="offline_speech_tip">تُنزّل حزم التعرّف على الكلام تلقائياً عند أول استخدام. يمكنك أيضاً تنزيلها هنا لاستخدامها بدون إنترنت.</string>
+    <string name="offline_live_title">عرض النص أثناء التسجيل</string>
+    <string name="offline_live_summary">أرسل التسجيل كرسالة صوتية أو عدّل النص وأرسله بدلًا من التسجيل.</string>
+    <string name="offline_metered">تنزيل حزم اللغات على الشبكات غير محدودة البيانات فقط</string>
+    <string name="offline_pending">في قائمة الانتظار · %1$s</string>
+    <string name="offline_downloading">جارٍ التنزيل · %1$d%% · اضغط للإيقاف المؤقت</string>
+    <string name="offline_available">تنزيل · %1$s</string>
+    <string name="offline_installed">تم التنزيل · %1$s · اضغط للإزالة</string>
+    <string name="offline_paused">متوقف مؤقتاً · اضغط للاستئناف</string>
+    <string name="offline_failed">فشل التنزيل · اضغط لإعادة المحاولة</string>
+    <string name="offline_remove">هل تريد إزالة %1$s من هذا الجهاز؟</string>
+    <string name="offline_detecting">جارٍ التعرّف على اللغة…</string>
+    <string name="offline_fetching">جارٍ تنزيل %1$s · %2$d%%</string>
+    <string name="offline_pack_failed">تعذّر تنزيل %1$s. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="offline_need_wifi">اتصل بشبكة غير محدودة البيانات لتنزيل هذه اللغة.</string>
+    <string name="offline_missing_language">التعرّف على الكلام غير متاح للغة %1$s.</string>
+    <string name="offline_unidentified">تعذّر التعرّف على اللغة. اخترها يدوياً.</string>
+    <string name="offline_no_speech">لم يتم التعرّف على أي كلام. جرّب اختيار اللغة يدوياً.</string>
+
+    <string name="live_transcript_listening">جارٍ الاستماع… يبقى النص المعروض أثناء التسجيل على هذا الجهاز.</string>
+    <string name="live_transcript_unavailable">تعذّر عرض النص أثناء التسجيل. لا يزال بإمكانك تسجيل الصوت.</string>
+    <string name="voice_send_as_text">إرسال كنص</string>
+    <string name="voice_send_audio">إرسال الصوت</string>
+    <string name="voice_text_send_failed">تعذّر إرسال النص. تسجيلك لا يزال متاحًا.</string>
+
+
+    <string name="voice_transcribe">تحويل إلى نص</string>
+    <string name="voice_transcript_title">نص الرسالة الصوتية</string>
+    <string name="voice_transcript_collapse">طيّ النص</string>
+    <string name="voice_transcript_auto">التعرّف على اللغة</string>
+    <string name="voice_transcript_detected">اللغة المكتشفة: %1$s</string>
+    <string name="voice_transcript_downloading">جارٍ تنزيل الرسالة الصوتية…</string>
+    <string name="voice_transcript_running">جارٍ تحويل الصوت إلى نص على هذا الجهاز…</string>
+    <string name="voice_transcript_failed">تعذّر تحويل هذه الرسالة الصوتية إلى نص.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_transcript_listening">Listening… Live text stays on this device.</string>
+    <string name="live_transcript_unavailable">Live text unavailable. You can still record audio.</string>
+    <string name="voice_send_as_text">Send as text</string>
+    <string name="voice_send_audio">Send audio</string>
+    <string name="voice_text_send_failed">Couldn’t send the text. Your recording is still available.</string>
+</resources>

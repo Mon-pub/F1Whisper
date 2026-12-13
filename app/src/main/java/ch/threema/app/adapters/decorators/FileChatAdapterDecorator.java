@@ -45,6 +45,17 @@ public class FileChatAdapterDecorator extends ChatAdapterDecorator {
 
     public interface DownloadAlertDialogListener {
         void showPrepareDownloadDialog(Runnable onConfirmed);
+
+        default void prepareFileDownload(PreferenceService preferences, Runnable onConfirmed) {
+            if (preferences != null && !preferences.getFileSendInfoShown()) {
+                showPrepareDownloadDialog(() -> {
+                    preferences.setFileSendInfoShown(true);
+                    onConfirmed.run();
+                });
+            } else {
+                onConfirmed.run();
+            }
+        }
     }
 
     @NonNull
@@ -383,16 +394,7 @@ public class FileChatAdapterDecorator extends ChatAdapterDecorator {
             if (fileData.isDownloaded()) {
                 messagePlayer.open();
             } else {
-                final PreferenceService preferenceService = getPreferenceService();
-
-                if (preferenceService != null && !preferenceService.getFileSendInfoShown()) {
-                    downloadAlertDialogListener.showPrepareDownloadDialog(() -> {
-                        preferenceService.setFileSendInfoShown(true);
-                        messagePlayer.open();
-                    });
-                } else {
-                    messagePlayer.open();
-                }
+                downloadAlertDialogListener.prepareFileDownload(getPreferenceService(), messagePlayer::open);
             }
         }
     }

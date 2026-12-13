@@ -8,11 +8,8 @@ import ch.threema.domain.protocol.connection.ConnectionLivenessVerdict
  *
  * ## Why this exists as its own unit
  *
- * The report is what cracked the "app stuck DISCONNECTED" case: the user exported it *during* the
- * incident and it carried facts the debug log could not, namely the connection state at the moment of
- * failure plus live network probes proving the environment was healthy. Its gap was that it said
- * **what** the state was and not **why**. It printed `csp state: DISCONNECTED` next to a full set of
- * passing probes and left the reader to guess.
+ * Live network probes can succeed while the connection is stuck at `DISCONNECTED`.
+ * Include whether a retry is in progress so the report distinguishes the two cases.
  *
  * The section could not be tested at all, because [ExportConnectionDiagnosticsUseCase] reached
  * through `ThreemaApplication.requireServiceManager()` statics. Everything here therefore takes a

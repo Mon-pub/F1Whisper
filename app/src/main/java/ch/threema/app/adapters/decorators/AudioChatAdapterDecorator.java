@@ -21,6 +21,7 @@ import androidx.annotation.UiThread;
 import ch.threema.app.R;
 import ch.threema.app.eventbus.GlobalEventBuses;
 import ch.threema.app.eventbus.events.MessageEvent;
+import ch.threema.app.offline.VoiceTranscript;
 import ch.threema.app.services.messageplayer.ListenOnceBurnBarrier;
 import ch.threema.app.services.messageplayer.ListenOnceBurnRegistry;
 import ch.threema.app.services.messageplayer.ListenOnceDecision;
@@ -124,7 +125,7 @@ public class AudioChatAdapterDecorator extends ChatAdapterDecorator {
         if (holder.size != null) {
             holder.size.setVisibility(View.VISIBLE);
         }
-        holder.audioMessageIcon.setVisibility(View.VISIBLE);
+        holder.audioMessageIcon.setVisibility(VoiceTranscript.isEligible(getMessageModel()) ? View.GONE : View.VISIBLE);
         holder.audioMessageIcon.setAlpha(1f);
     }
 
@@ -234,7 +235,6 @@ public class AudioChatAdapterDecorator extends ChatAdapterDecorator {
         holder.seekBar.setMessageModel(getMessageModel(), helper.getThumbnailCache());
         holder.seekBar.setEnabled(false);
         holder.readOnButton.setVisibility(View.GONE);
-        holder.audioMessageIcon.setVisibility(View.VISIBLE);
         // F1Whisper: a recycled holder may carry a collapsed/burned listen-once state from a previous
         // message (audio row hidden). Restore the row to its default visible state on every bind so a
         // fresh/unplayed voice never renders blank.
@@ -608,7 +608,7 @@ public class AudioChatAdapterDecorator extends ChatAdapterDecorator {
     private synchronized void changePlayingState(final ComposeMessageHolder holder, boolean isPlaying) {
         logger.debug("changePlayingState for {} to {}", getMessageModel().getId(), isPlaying);
         holder.readOnButton.setVisibility(isPlaying ? View.VISIBLE : View.GONE);
-        holder.audioMessageIcon.setVisibility(isPlaying ? View.GONE : View.VISIBLE);
+        holder.audioMessageIcon.setVisibility(isPlaying || VoiceTranscript.isEligible(getMessageModel()) ? View.GONE : View.VISIBLE);
     }
 
     @SuppressLint("DefaultLocale")

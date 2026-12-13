@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Offline ondertiteling</string>
+    <string name="offline_captions_off">Uit</string>
+    <string name="offline_captions_auto">Taal automatisch herkennen</string>
+    <string name="offline_captions_detected">Automatisch (%1$s)</string>
+    <string name="offline_captions_loading">Ondertiteling wordt aangemaakt…</string>
+    <string name="offline_captions_failed">Kan geen ondertiteling aanmaken. Kies een taal en probeer het opnieuw.</string>
+
+    <string name="offline_languages">Offline talen</string>
+    <string name="offline_local">Audio en tekst blijven op dit apparaat</string>
+    <string name="offline_storage">Geïnstalleerd: %1$s · In de wachtrij: %2$s</string>
+    <string name="offline_speech">Spraakherkenning</string>
+    <string name="offline_speech_tip">Spraakpakketten worden bij het eerste gebruik automatisch gedownload. U kunt ze ook hier downloaden voor offline gebruik.</string>
+    <string name="offline_live_title">Tekst tonen tijdens de opname</string>
+    <string name="offline_live_summary">Verstuur uw opname als spraakbericht of bewerk en verstuur in plaats daarvan de tekst.</string>
+    <string name="offline_metered">Taalpakketten alleen downloaden via netwerken zonder datalimiet</string>
+    <string name="offline_pending">In de wachtrij · %1$s</string>
+    <string name="offline_downloading">Downloaden · %1$d%% · Tik om te pauzeren</string>
+    <string name="offline_available">Downloaden · %1$s</string>
+    <string name="offline_installed">Gedownload · %1$s · Tik om te verwijderen</string>
+    <string name="offline_paused">Gepauzeerd · Tik om te hervatten</string>
+    <string name="offline_failed">Downloaden mislukt · Tik om het opnieuw te proberen</string>
+    <string name="offline_remove">%1$s van dit apparaat verwijderen?</string>
+    <string name="offline_detecting">Taal wordt herkend…</string>
+    <string name="offline_fetching">%1$s wordt gedownload · %2$d%%</string>
+    <string name="offline_pack_failed">Kan %1$s niet downloaden. Controleer uw verbinding en probeer het opnieuw.</string>
+    <string name="offline_need_wifi">Maak verbinding met een netwerk zonder datalimiet om deze taal te downloaden.</string>
+    <string name="offline_missing_language">Spraakherkenning is niet beschikbaar voor %1$s.</string>
+    <string name="offline_unidentified">Kan de taal niet herkennen. Selecteer de taal handmatig.</string>
+    <string name="offline_no_speech">Geen spraak herkend. Probeer de taal handmatig te selecteren.</string>
+
+    <string name="live_transcript_listening">Aan het luisteren… De live transcriptie blijft op dit apparaat.</string>
+    <string name="live_transcript_unavailable">Live transcriptie is niet beschikbaar. U kunt nog steeds audio opnemen.</string>
+    <string name="voice_send_as_text">Als tekst verzenden</string>
+    <string name="voice_send_audio">Audio verzenden</string>
+    <string name="voice_text_send_failed">De tekst kon niet worden verzonden. Uw opname is nog beschikbaar.</string>
+
+
+    <string name="voice_transcribe">Transcriberen</string>
+    <string name="voice_transcript_title">Transcriptie van spraakbericht</string>
+    <string name="voice_transcript_collapse">Transcriptie samenvouwen</string>
+    <string name="voice_transcript_auto">Taal herkennen</string>
+    <string name="voice_transcript_detected">Herkend: %1$s</string>
+    <string name="voice_transcript_downloading">Spraakbericht wordt gedownload…</string>
+    <string name="voice_transcript_running">Spraakbericht wordt op dit apparaat getranscribeerd…</string>
+    <string name="voice_transcript_failed">Kan dit spraakbericht niet transcriberen.</string>
+</resources>

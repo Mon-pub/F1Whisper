@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">تورسىز سىن خېتى</string>
+    <string name="offline_captions_off">ئېتىك</string>
+    <string name="offline_captions_auto">تىلنى ئاپتوماتىك پەرقلەندۈرۈش</string>
+    <string name="offline_captions_detected">ئاپتوماتىك (%1$s)</string>
+    <string name="offline_captions_loading">سىن خېتى ھاسىل قىلىنىۋاتىدۇ…</string>
+    <string name="offline_captions_failed">سىن خېتى ھاسىل قىلالمىدى. تىل تاللاپ قايتا سىناڭ.</string>
+
+    <string name="offline_languages">تورسىز ئىشلىتىدىغان تىللار</string>
+    <string name="offline_local">ئاۋاز ۋە تېكىست مۇشۇ ئۈسكۈنىدە قالىدۇ</string>
+    <string name="offline_storage">ئورنىتىلغىنى: %1$s · ئۆچىرەتتىكىسى: %2$s</string>
+    <string name="offline_speech">نۇتۇق تونۇش</string>
+    <string name="offline_speech_tip">نۇتۇق تونۇش بوغچىلىرى تۇنجى قېتىم ئىشلەتكەندە ئاپتوماتىك چۈشۈرۈلىدۇ. تورسىز ئىشلىتىش ئۈچۈن بۇ يەردىنمۇ چۈشۈرەلەيسىز.</string>
+    <string name="offline_live_title">خاتىرىلەۋاتقاندا تېكىستنى كۆرسىتىش</string>
+    <string name="offline_live_summary">خاتىرىلىگەن ئاۋازىڭىزنى ئاۋازلىق ئۇچۇر سۈپىتىدە ئەۋەتىڭ ياكى ئۇنىڭ ئورنىغا تېكىستنى تەھرىرلەپ ئەۋەتىڭ.</string>
+    <string name="offline_metered">تىل بوغچىلىرىنى پەقەت ئېقىم مىقدارى چەكلەنمىگەن توردا چۈشۈرۈش</string>
+    <string name="offline_pending">ئۆچىرەتتە · %1$s</string>
+    <string name="offline_downloading">چۈشۈرۈلۈۋاتىدۇ · %1$d%% · ۋاقىتلىق توختىتىش ئۈچۈن چېكىڭ</string>
+    <string name="offline_available">چۈشۈرۈش · %1$s</string>
+    <string name="offline_installed">چۈشۈرۈلدى · %1$s · چىقىرىۋېتىش ئۈچۈن چېكىڭ</string>
+    <string name="offline_paused">ۋاقىتلىق توختىتىلدى · داۋاملاشتۇرۇش ئۈچۈن چېكىڭ</string>
+    <string name="offline_failed">چۈشۈرۈش مەغلۇپ بولدى · قايتا سىناش ئۈچۈن چېكىڭ</string>
+    <string name="offline_remove">%1$s نى بۇ ئۈسكۈنىدىن چىقىرىۋېتەمسىز؟</string>
+    <string name="offline_detecting">تىل پەرقلەندۈرۈلۈۋاتىدۇ…</string>
+    <string name="offline_fetching">%1$s چۈشۈرۈلۈۋاتىدۇ · %2$d%%</string>
+    <string name="offline_pack_failed">%1$s نى چۈشۈرەلمىدى. تور ئۇلىنىشىڭىزنى تەكشۈرۈپ قايتا سىناڭ.</string>
+    <string name="offline_need_wifi">بۇ تىلنى چۈشۈرۈش ئۈچۈن ئېقىم مىقدارى چەكلەنمىگەن تورغا ئۇلاڭ.</string>
+    <string name="offline_missing_language">بۇ تىلدا نۇتۇق تونۇشنى ئىشلەتكىلى بولمايدۇ: %1$s.</string>
+    <string name="offline_unidentified">تىلنى پەرقلەندۈرەلمىدى. قولدا تاللاڭ.</string>
+    <string name="offline_no_speech">ھېچقانداق نۇتۇق تونۇلمىدى. تىلنى قولدا تاللاپ سىناڭ.</string>
+
+    <string name="live_transcript_listening">ئاڭلاۋاتىدۇ… شۇ ھامان كۆرۈنگەن تېكىست مۇشۇ ئۈسكۈنىدە قالىدۇ.</string>
+    <string name="live_transcript_unavailable">تېكىستنى شۇ ھامان كۆرسىتەلمەيدۇ. يەنىلا ئاۋاز خاتىرىلىيەلەيسىز.</string>
+    <string name="voice_send_as_text">تېكىست قىلىپ ئەۋەتىش</string>
+    <string name="voice_send_audio">ئاۋاز ئەۋەتىش</string>
+    <string name="voice_text_send_failed">تېكىستنى ئەۋەتكىلى بولمىدى. خاتىرىلىگەن ئاۋازىڭىزنى يەنىلا ئىشلەتكىلى بولىدۇ.</string>
+
+
+    <string name="voice_transcribe">تېكىستكە ئايلاندۇرۇش</string>
+    <string name="voice_transcript_title">ئاۋازلىق ئۇچۇرنىڭ تېكىستى</string>
+    <string name="voice_transcript_collapse">تېكىستنى يىغىش</string>
+    <string name="voice_transcript_auto">تىلنى پەرقلەندۈرۈش</string>
+    <string name="voice_transcript_detected">پەرقلەندۈرۈلگەن تىل: %1$s</string>
+    <string name="voice_transcript_downloading">ئاۋازلىق ئۇچۇر چۈشۈرۈلۈۋاتىدۇ…</string>
+    <string name="voice_transcript_running">مۇشۇ ئۈسكۈنىدە ئاۋاز تېكىستكە ئايلاندۇرۇلۇۋاتىدۇ…</string>
+    <string name="voice_transcript_failed">بۇ ئاۋازلىق ئۇچۇرنى تېكىستكە ئايلاندۇرالمىدى.</string>
+</resources>

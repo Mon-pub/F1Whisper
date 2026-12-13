@@ -38,8 +38,6 @@ private val logger = getThreemaLogger("IncomingDisappearingTimerTask")
  * 4. Insert a local DISAPPEARING_STATUS status message ("X set disappearing messages to Y") only when the adopt actually
  *    moved the conversation's timer.
  * 5. Re-arm the disappearing alarm.
- *
- * Design and rationale: `.claude/tasks/disappearing-timer-1to1-shared-lww.md`.
  */
 class IncomingDisappearingTimerTask(
     message: DisappearingTimerMessage,

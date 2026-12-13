@@ -71,7 +71,7 @@ class MediaMetadataWriteTest {
         assertFalse(claimBody.contains("messageService.save("), "a full-row save here could recreate a deleted message")
         assertTrue(
             claimBody.contains("RuntimeUtil.runOnUiThread(onClaimed)") && claimBody.contains("} finally {"),
-            "the owner-approved tradeoff must survive: a failed claim write still releases the plaintext to playback",
+            "a failed claim write still releases the plaintext to playback",
         )
     }
 

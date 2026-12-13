@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Offline subtitles</string>
+    <string name="offline_captions_off">Off</string>
+    <string name="offline_captions_auto">Detect language automatically</string>
+    <string name="offline_captions_detected">Automatic (%1$s)</string>
+    <string name="offline_captions_loading">Generating subtitles…</string>
+    <string name="offline_captions_failed">Could not generate subtitles. Choose a language and try again.</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Offline feliratok</string>
+    <string name="offline_captions_off">Kikapcsolva</string>
+    <string name="offline_captions_auto">Nyelv automatikus felismerése</string>
+    <string name="offline_captions_detected">Automatikus (%1$s)</string>
+    <string name="offline_captions_loading">Feliratok készítése…</string>
+    <string name="offline_captions_failed">Nem sikerült elkészíteni a feliratokat. Válasszon nyelvet, és próbálja újra.</string>
+
+    <string name="offline_languages">Offline nyelvek</string>
+    <string name="offline_local">A hang és a szöveg ezen az eszközön marad</string>
+    <string name="offline_storage">Telepítve: %1$s · Várólistán: %2$s</string>
+    <string name="offline_speech">Beszédfelismerés</string>
+    <string name="offline_speech_tip">A beszédfelismeréshez szükséges csomagok az első használatkor automatikusan letöltődnek. Offline használathoz itt is letöltheti őket.</string>
+    <string name="offline_live_title">Szöveg megjelenítése felvétel közben</string>
+    <string name="offline_live_summary">Küldje el a felvételt hangüzenetként, vagy szerkessze a szöveget, és küldje el azt a felvétel helyett.</string>
+    <string name="offline_metered">Nyelvi csomagok letöltése csak adatforgalmi korlát nélküli hálózaton</string>
+    <string name="offline_pending">Várólistán · %1$s</string>
+    <string name="offline_downloading">Letöltés · %1$d%% · Koppintson a szüneteltetéshez</string>
+    <string name="offline_available">Letöltés · %1$s</string>
+    <string name="offline_installed">Letöltve · %1$s · Koppintson az eltávolításhoz</string>
+    <string name="offline_paused">Szüneteltetve · Koppintson a folytatáshoz</string>
+    <string name="offline_failed">Sikertelen letöltés · Koppintson az újrapróbálkozáshoz</string>
+    <string name="offline_remove">Eltávolítja a következő csomagot erről az eszközről: %1$s?</string>
+    <string name="offline_detecting">Nyelv felismerése…</string>
+    <string name="offline_fetching">Letöltés: %1$s · %2$d%%</string>
+    <string name="offline_pack_failed">Nem sikerült letölteni a következő csomagot: %1$s. Ellenőrizze a hálózati kapcsolatot, és próbálja újra.</string>
+    <string name="offline_need_wifi">A nyelv letöltéséhez csatlakozzon adatforgalmi korlát nélküli hálózathoz.</string>
+    <string name="offline_missing_language">Ezen a nyelven (%1$s) nem érhető el a beszédfelismerés.</string>
+    <string name="offline_unidentified">Nem sikerült felismerni a nyelvet. Válassza ki kézzel.</string>
+    <string name="offline_no_speech">Nem sikerült beszédet felismerni. Próbálja meg kézzel kiválasztani a nyelvet.</string>
+
+    <string name="live_transcript_listening">Figyelek… Az élő átirat ezen az eszközön marad.</string>
+    <string name="live_transcript_unavailable">Az élő átírás nem érhető el. Hangfelvételt továbbra is készíthet.</string>
+    <string name="voice_send_as_text">Küldés szövegként</string>
+    <string name="voice_send_audio">Hang küldése</string>
+    <string name="voice_text_send_failed">Nem sikerült elküldeni a szöveget. A felvétel továbbra is elérhető.</string>
+
+
+    <string name="voice_transcribe">Átírás</string>
+    <string name="voice_transcript_title">Hangüzenet átirata</string>
+    <string name="voice_transcript_collapse">Átirat összecsukása</string>
+    <string name="voice_transcript_auto">Nyelv felismerése</string>
+    <string name="voice_transcript_detected">Felismert nyelv: %1$s</string>
+    <string name="voice_transcript_downloading">Hangüzenet letöltése…</string>
+    <string name="voice_transcript_running">Átírás ezen az eszközön…</string>
+    <string name="voice_transcript_failed">Nem sikerült elkészíteni a hangüzenet átiratát.</string>
+</resources>

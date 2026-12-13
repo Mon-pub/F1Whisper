@@ -34,6 +34,9 @@
 -keep class * implements com.sun.jna.** { *; }
 
 # For native methods, see http://proguard.sourceforge.net/manual/examples.html#native
+-keep class ch.threema.app.offline.SpeechNative { *; }
+-keep class ch.threema.app.offline.PackDownloadWorker { public <init>(...); }
+-keep class ch.threema.app.preference.SettingsOfflineLanguagesFragment { public <init>(); }
 -keepclasseswithmembernames class * {
     native <methods>;
 }
@@ -222,4 +225,3 @@ public static <fields>;
 -dontwarn org.conscrypt.**
 -dontwarn org.bouncycastle.**
 -dontwarn org.openjsse.**
-

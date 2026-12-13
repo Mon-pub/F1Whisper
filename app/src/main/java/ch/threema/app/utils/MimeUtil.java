@@ -7,7 +7,9 @@ import android.provider.DocumentsContract;
 
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -23,6 +25,7 @@ import static ch.threema.app.ui.MediaItem.TYPE_FILE;
 import static ch.threema.app.ui.MediaItem.TYPE_IMAGE;
 import static ch.threema.app.ui.MediaItem.TYPE_VIDEO;
 import static ch.threema.app.ui.MediaItem.TYPE_VOICEMESSAGE;
+import static ch.threema.domain.protocol.csp.messages.file.FileData.RENDERING_DEFAULT;
 import static ch.threema.domain.protocol.csp.messages.file.FileData.RENDERING_MEDIA;
 
 public class MimeUtil {
@@ -372,6 +375,70 @@ public class MimeUtil {
      */
     public static boolean isAttachedAudioFile(@Nullable String mimeType) {
         return isAudioFile(mimeType) && !isMidiFile(mimeType);
+    }
+
+    /** A provider may only supply the display name, or the container MIME with codec parameters. */
+    public static @NonNull String normalizeAudioMimeType(@Nullable String type, @Nullable String filename) {
+        String mime = type == null ? MIME_TYPE_DEFAULT : type;
+        int separator = mime.indexOf(';');
+        String base = (separator < 0 ? mime : mime.substring(0, separator)).trim().toLowerCase(Locale.ROOT);
+        switch (base) {
+            case "application/ogg":
+            case "application/x-ogg":
+                if (filename != null && filename.toLowerCase(Locale.ROOT).endsWith(".ogv")) return mime;
+                return MIME_TYPE_AUDIO_OGG;
+            case "audio/x-ogg":
+            case "audio/ogg":
+            case "audio/opus":
+            case "application/opus":
+            case "audio/x-opus+ogg":
+                return MIME_TYPE_AUDIO_OGG;
+            case "":
+            case "*":
+            case MIME_TYPE_ANY:
+            case MIME_TYPE_DEFAULT:
+            case MIME_TYPE_AUDIO:
+                if (filename != null && filename.lastIndexOf('.') >= 0) {
+                    switch (filename.substring(filename.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT)) {
+                        case "ogg":
+                        case "oga":
+                        case "opus":
+                            return MIME_TYPE_AUDIO_OGG;
+                        case "aac":
+                            return MIME_TYPE_AUDIO_AAC;
+                        case "m4a":
+                            return MIME_TYPE_AUDIO_M4A;
+                        case "mp3":
+                            return MIME_TYPE_AUDIO_MPEG;
+                        case "wav":
+                            return MIME_TYPE_AUDIO_WAV;
+                        case "flac":
+                            return MIME_TYPE_AUDIO_FLAC;
+                    }
+                }
+                return mime;
+            default:
+                return isAudioFile(base) ? base : mime;
+        }
+    }
+
+    public static boolean isTranscribableAudio(@NonNull FileDataModel data) {
+        return (data.getRenderingType() == RENDERING_MEDIA || data.getRenderingType() == RENDERING_DEFAULT)
+            && isAttachedAudioFile(normalizeAudioMimeType(data.getMimeType(), data.getFileName()));
+    }
+
+    private static final Pattern OLD_FORWARDED_RECORDING =
+        Pattern.compile("threema-[0-9]{8}-[0-9]{6}\\.(?:aac|m4a)", Pattern.CASE_INSENSITIVE);
+
+    public static boolean isVoiceMessage(@NonNull FileDataModel data) {
+        if (data.getRenderingType() == RENDERING_MEDIA) {
+            return isAudioFile(normalizeAudioMimeType(data.getMimeType(), data.getFileName()));
+        }
+        // Earlier previews sent even recorded notes as files. Recover only forwards with
+        // our generated recording name, never a named audio attachment based on MIME alone.
+        String name = data.getFileName();
+        return data.getRenderingType() == RENDERING_DEFAULT && data.isForwarded() && name != null
+            && OLD_FORWARDED_RECORDING.matcher(name).matches() && isTranscribableAudio(data);
     }
 
     public static boolean isText(@Nullable String mimeType) {

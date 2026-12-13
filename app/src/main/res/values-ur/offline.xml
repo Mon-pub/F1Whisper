@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">آف لائن سب ٹائٹلز</string>
+    <string name="offline_captions_off">آف</string>
+    <string name="offline_captions_auto">زبان کی خودکار شناخت</string>
+    <string name="offline_captions_detected">خودکار (%1$s)</string>
+    <string name="offline_captions_loading">سب ٹائٹلز بنائے جا رہے ہیں…</string>
+    <string name="offline_captions_failed">سب ٹائٹلز نہیں بن سکے۔ کوئی زبان منتخب کریں اور دوبارہ کوشش کریں۔</string>
+
+    <string name="offline_languages">آف لائن زبانیں</string>
+    <string name="offline_local">آڈیو اور متن اسی آلے پر رہتے ہیں</string>
+    <string name="offline_storage">انسٹال شدہ: %1$s · قطار میں: %2$s</string>
+    <string name="offline_speech">گفتار کی شناخت</string>
+    <string name="offline_speech_tip">گفتار کی شناخت کے پیک پہلی بار استعمال کرنے پر خود بخود ڈاؤن لوڈ ہو جاتے ہیں۔ آپ انہیں آف لائن استعمال کے لیے یہاں سے بھی ڈاؤن لوڈ کر سکتے ہیں۔</string>
+    <string name="offline_live_title">ریکارڈنگ کے دوران متن دکھائیں</string>
+    <string name="offline_live_summary">ریکارڈنگ بطور صوتی پیغام بھیجیں یا اس کی جگہ متن میں ترمیم کر کے بھیجیں۔</string>
+    <string name="offline_metered">زبانوں کے پیک صرف ایسے نیٹ ورکس پر ڈاؤن لوڈ کریں جہاں ڈیٹا کے استعمال کی کوئی حد نہ ہو</string>
+    <string name="offline_pending">قطار میں · %1$s</string>
+    <string name="offline_downloading">ڈاؤن لوڈ ہو رہا ہے · %1$d%% · روکنے کے لیے ٹیپ کریں</string>
+    <string name="offline_available">ڈاؤن لوڈ · %1$s</string>
+    <string name="offline_installed">ڈاؤن لوڈ ہو گیا · %1$s · ہٹانے کے لیے ٹیپ کریں</string>
+    <string name="offline_paused">عارضی طور پر رکا ہوا ہے · جاری رکھنے کے لیے ٹیپ کریں</string>
+    <string name="offline_failed">ڈاؤن لوڈ ناکام ہو گیا · دوبارہ کوشش کے لیے ٹیپ کریں</string>
+    <string name="offline_remove">کیا اس آلے سے %1$s ہٹا دیں؟</string>
+    <string name="offline_detecting">زبان کی شناخت ہو رہی ہے…</string>
+    <string name="offline_fetching">%1$s ڈاؤن لوڈ ہو رہا ہے · %2$d%%</string>
+    <string name="offline_pack_failed">%1$s ڈاؤن لوڈ نہیں ہو سکا۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="offline_need_wifi">یہ زبان ڈاؤن لوڈ کرنے کے لیے ایسے نیٹ ورک سے جڑیں جہاں ڈیٹا کے استعمال کی کوئی حد نہ ہو۔</string>
+    <string name="offline_missing_language">%1$s کے لیے گفتار کی شناخت دستیاب نہیں ہے۔</string>
+    <string name="offline_unidentified">زبان کی شناخت نہیں ہو سکی۔ زبان خود منتخب کریں۔</string>
+    <string name="offline_no_speech">کسی گفتار کی شناخت نہیں ہو سکی۔ زبان خود منتخب کر کے دیکھیں۔</string>
+
+    <string name="live_transcript_listening">سنا جا رہا ہے… ریکارڈنگ کے دوران دکھایا جانے والا متن اسی آلے پر رہتا ہے۔</string>
+    <string name="live_transcript_unavailable">ریکارڈنگ کے دوران متن نہیں دکھایا جا سکتا۔ آپ اب بھی آڈیو ریکارڈ کر سکتے ہیں۔</string>
+    <string name="voice_send_as_text">بطور متن بھیجیں</string>
+    <string name="voice_send_audio">آڈیو بھیجیں</string>
+    <string name="voice_text_send_failed">متن نہیں بھیجا جا سکا۔ آپ کی ریکارڈنگ اب بھی دستیاب ہے۔</string>
+
+
+    <string name="voice_transcribe">متن میں تبدیل کریں</string>
+    <string name="voice_transcript_title">صوتی پیغام کا متن</string>
+    <string name="voice_transcript_collapse">متن سمیٹیں</string>
+    <string name="voice_transcript_auto">زبان کی شناخت کریں</string>
+    <string name="voice_transcript_detected">شناخت شدہ زبان: %1$s</string>
+    <string name="voice_transcript_downloading">صوتی پیغام ڈاؤن لوڈ ہو رہا ہے…</string>
+    <string name="voice_transcript_running">اسی آلے پر آواز کو متن میں تبدیل کیا جا رہا ہے…</string>
+    <string name="voice_transcript_failed">اس صوتی پیغام کو متن میں تبدیل نہیں کیا جا سکا۔</string>
+</resources>

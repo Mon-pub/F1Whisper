@@ -5,6 +5,9 @@ import config.PublicKeys
 import config.SentryConfig
 import config.setProductNames
 import config.setSentryConfig
+import java.net.URI
+import java.security.MessageDigest
+import java.util.zip.GZIPInputStream
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.kotlin.dsl.lintChecks
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
@@ -115,6 +118,34 @@ val f1whisperReleaseKeystore: KeystoreConfig? = run {
                 keyAlias = keyAlias,
                 keyPassword = keyPassword,
             )
+        }
+    }
+}
+
+private fun ByteArray.sha256() = MessageDigest.getInstance("SHA-256").digest(this).joinToString("") { "%02x".format(it) }
+
+// Detection has to work on the first utterance, before we know which language to fetch.
+// Only the shared detectors and paragraph model are in the APK. The catalogue pins their hashes.
+val bundledSpeech = layout.buildDirectory.dir("generated/speechAssets")
+val prepareSpeechAssets by tasks.registering {
+    val catalogue = file("assets/offline/speech.tsv")
+    val revision = "70ba462fabf7683f1da0252f8223a94396aca4f6"
+    inputs.file(catalogue)
+    inputs.property("revision", revision)
+    outputs.dir(bundledSpeech)
+    doLast {
+        val directory = bundledSpeech.get().asFile.resolve("offline")
+        directory.mkdirs()
+        catalogue.readLines().filterNot { it.startsWith("#") || it.isBlank() }.forEach { row ->
+            val (name, _, size, sha256) = row.split('\t')
+            if (name.endsWith(".tzf")) return@forEach
+            val target = directory.resolve(name)
+            fun valid(bytes: ByteArray) = bytes.size == size.toInt() && bytes.sha256() == sha256
+            if (target.isFile && valid(target.readBytes())) return@forEach
+            val url = URI("https://raw.githubusercontent.com/dkaraush/tinyasr/$revision/models/$name.gz")
+            val bytes = GZIPInputStream(url.toURL().openStream()).use { it.readBytes() }
+            check(valid(bytes)) { "Invalid speech asset: $name" }
+            target.writeBytes(bytes)
         }
     }
 }
@@ -711,7 +742,8 @@ android {
     sourceSets {
         getByName("main") {
             assets.srcDirs("assets")
-            jniLibs.srcDirs("libs")
+            assets.srcDir(bundledSpeech)
+            jniLibs.srcDirs("libs", "build/offline-speech/jniLibs")
             res.srcDir("src/main/res-rendezvous")
             java.srcDir("./build/generated/source/protobuf/main/java")
             java.srcDir("./build/generated/source/protobuf/main/kotlin")
@@ -1021,6 +1053,14 @@ androidComponents {
     }
 }
 
+val buildOfflineSpeech by tasks.registering(Exec::class) {
+    workingDir(rootDir)
+    inputs.file(rootProject.file("scripts/build-offline-speech.sh"))
+    inputs.dir("src/main/offline-native")
+    outputs.dir(layout.buildDirectory.dir("offline-speech/jniLibs"))
+    commandLine("bash", "scripts/build-offline-speech.sh")
+}
+
 dependencies {
     configurations.all {
         // Prefer modules that are part of this build (multi-project or composite build)
@@ -1300,6 +1340,7 @@ afterEvaluate {
         val variantName = name.replaceFirstChar { it.uppercase() }
         // Set the dependency so that cargoBuild is executed before the native libs are merged
         tasks["merge${variantName}NativeLibs"].dependsOn(tasks["cargoBuild"])
+        tasks["merge${variantName}JniLibFolders"].dependsOn(buildOfflineSpeech)
     }
 }
 
@@ -1343,6 +1384,7 @@ tasks.register<Exec>("compileProto") {
     commandLine("./compile-proto.sh")
 }
 project.tasks.preBuild.dependsOn("compileProto")
+project.tasks.preBuild.dependsOn(prepareSpeechAssets)
 
 tasks.withType<Test> {
     // Necessary to load the dynamic libthreema library in unit tests

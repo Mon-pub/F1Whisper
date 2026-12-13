@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">オフライン字幕</string>
+    <string name="offline_captions_off">オフ</string>
+    <string name="offline_captions_auto">言語を自動検出</string>
+    <string name="offline_captions_detected">自動（%1$s）</string>
+    <string name="offline_captions_loading">字幕を作成中…</string>
+    <string name="offline_captions_failed">字幕を作成できませんでした。言語を選んでもう一度お試しください。</string>
+
+    <string name="offline_languages">オフラインで使える言語</string>
+    <string name="offline_local">音声とテキストがこの端末の外に送信されることはありません</string>
+    <string name="offline_storage">インストール済み: %1$s · ダウンロード待ち: %2$s</string>
+    <string name="offline_speech">音声認識</string>
+    <string name="offline_speech_tip">音声認識パックは初回使用時に自動でダウンロードされます。オフラインで使えるように、ここで事前にダウンロードすることもできます。</string>
+    <string name="offline_live_title">録音中に文字起こしを表示</string>
+    <string name="offline_live_summary">録音を音声メッセージとして送信するか、代わりに文字起こししたテキストを編集して送信できます。</string>
+    <string name="offline_metered">従量制ではないネットワークに接続しているときのみ言語パックをダウンロード</string>
+    <string name="offline_pending">ダウンロード待ち · %1$s</string>
+    <string name="offline_downloading">ダウンロード中 · %1$d%% · タップで一時停止</string>
+    <string name="offline_available">ダウンロード · %1$s</string>
+    <string name="offline_installed">ダウンロード済み · %1$s · タップで削除</string>
+    <string name="offline_paused">一時停止中 · タップで再開</string>
+    <string name="offline_failed">ダウンロード失敗 · タップで再試行</string>
+    <string name="offline_remove">この端末から「%1$s」の言語パックを削除しますか？</string>
+    <string name="offline_detecting">言語を検出中…</string>
+    <string name="offline_fetching">%1$sをダウンロード中 · %2$d%%</string>
+    <string name="offline_pack_failed">%1$sをダウンロードできませんでした。ネットワーク接続を確認して、もう一度お試しください。</string>
+    <string name="offline_need_wifi">この言語パックをダウンロードするには、従量制ではないネットワークに接続してください。</string>
+    <string name="offline_missing_language">%1$sでは音声認識を利用できません。</string>
+    <string name="offline_unidentified">言語を判別できませんでした。手動で選択してください。</string>
+    <string name="offline_no_speech">音声を認識できませんでした。言語を手動で選択してみてください。</string>
+
+    <string name="live_transcript_listening">聞き取り中… リアルタイムの文字起こしはこの端末にのみ残ります。</string>
+    <string name="live_transcript_unavailable">リアルタイムの文字起こしは利用できません。録音は引き続き行えます。</string>
+    <string name="voice_send_as_text">テキストで送信</string>
+    <string name="voice_send_audio">音声を送信</string>
+    <string name="voice_text_send_failed">テキストを送信できませんでした。録音は引き続き利用できます。</string>
+
+
+    <string name="voice_transcribe">文字起こし</string>
+    <string name="voice_transcript_title">音声メッセージの文字起こし</string>
+    <string name="voice_transcript_collapse">文字起こしを折りたたむ</string>
+    <string name="voice_transcript_auto">言語を検出</string>
+    <string name="voice_transcript_detected">検出された言語: %1$s</string>
+    <string name="voice_transcript_downloading">音声メッセージをダウンロード中…</string>
+    <string name="voice_transcript_running">この端末で文字起こし中…</string>
+    <string name="voice_transcript_failed">この音声メッセージを文字起こしできませんでした。</string>
+</resources>

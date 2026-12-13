@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Субтитры офлайн</string>
+    <string name="offline_captions_off">Выключены</string>
+    <string name="offline_captions_auto">Определять язык автоматически</string>
+    <string name="offline_captions_detected">Автоматически (%1$s)</string>
+    <string name="offline_captions_loading">Создание субтитров…</string>
+    <string name="offline_captions_failed">Не удалось создать субтитры. Выберите язык и повторите попытку.</string>
+
+    <string name="offline_languages">Языки для работы офлайн</string>
+    <string name="offline_local">Аудио и текст остаются на этом устройстве</string>
+    <string name="offline_storage">Установлено: %1$s · В очереди: %2$s</string>
+    <string name="offline_speech">Распознавание речи</string>
+    <string name="offline_speech_tip">Пакеты для распознавания речи скачиваются автоматически при первом использовании. Для работы офлайн их можно заранее скачать здесь.</string>
+    <string name="offline_live_title">Показывать текст во время записи</string>
+    <string name="offline_live_summary">Отправьте запись как голосовое сообщение или отредактируйте и отправьте текст вместо записи.</string>
+    <string name="offline_metered">Скачивать языковые пакеты только в сетях с безлимитным трафиком</string>
+    <string name="offline_pending">В очереди · %1$s</string>
+    <string name="offline_downloading">Загрузка · %1$d%% · Нажмите, чтобы приостановить</string>
+    <string name="offline_available">Скачать · %1$s</string>
+    <string name="offline_installed">Скачано · %1$s · Нажмите, чтобы удалить</string>
+    <string name="offline_paused">Приостановлено · Нажмите, чтобы продолжить</string>
+    <string name="offline_failed">Ошибка загрузки · Нажмите, чтобы повторить попытку</string>
+    <string name="offline_remove">Удалить пакет «%1$s» с этого устройства?</string>
+    <string name="offline_detecting">Определение языка…</string>
+    <string name="offline_fetching">Загрузка пакета «%1$s» · %2$d%%</string>
+    <string name="offline_pack_failed">Не удалось скачать пакет «%1$s». Проверьте подключение к интернету и повторите попытку.</string>
+    <string name="offline_need_wifi">Чтобы скачать этот языковой пакет, подключитесь к сети с безлимитным трафиком.</string>
+    <string name="offline_missing_language">Распознавание речи недоступно для этого языка: %1$s.</string>
+    <string name="offline_unidentified">Не удалось определить язык. Выберите его вручную.</string>
+    <string name="offline_no_speech">Не удалось распознать речь. Попробуйте выбрать язык вручную.</string>
+
+    <string name="live_transcript_listening">Слушаю… Текст остаётся на этом устройстве.</string>
+    <string name="live_transcript_unavailable">Расшифровка во время записи недоступна. Вы по-прежнему можете записывать звук.</string>
+    <string name="voice_send_as_text">Отправить как текст</string>
+    <string name="voice_send_audio">Отправить аудио</string>
+    <string name="voice_text_send_failed">Не удалось отправить текст. Ваша запись по-прежнему доступна.</string>
+
+
+    <string name="voice_transcribe">Расшифровать</string>
+    <string name="voice_transcript_title">Расшифровка голосового сообщения</string>
+    <string name="voice_transcript_collapse">Свернуть расшифровку</string>
+    <string name="voice_transcript_auto">Определить язык</string>
+    <string name="voice_transcript_detected">Определён язык: %1$s</string>
+    <string name="voice_transcript_downloading">Загрузка голосового сообщения…</string>
+    <string name="voice_transcript_running">Расшифровка на этом устройстве…</string>
+    <string name="voice_transcript_failed">Не удалось расшифровать это голосовое сообщение.</string>
+</resources>

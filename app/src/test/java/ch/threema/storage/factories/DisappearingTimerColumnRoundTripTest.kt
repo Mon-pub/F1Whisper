@@ -32,8 +32,6 @@ import kotlin.test.assertTrue
  * Both halves of the round trip are pinned here against REAL production code:
  * the write via [AbstractMessageModelFactory.buildContentValues], the read via the real [CursorHelper] over a mocked
  * `Cursor` (which is where the `null`-vs-`0` decision is actually made).
- *
- * Design: `.claude/tasks/disappearing-per-message-timer-metadata.md`.
  */
 class DisappearingTimerColumnRoundTripTest {
 

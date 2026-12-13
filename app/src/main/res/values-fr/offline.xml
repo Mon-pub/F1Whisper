@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Sous-titres hors connexion</string>
+    <string name="offline_captions_off">Désactivés</string>
+    <string name="offline_captions_auto">Détecter automatiquement la langue</string>
+    <string name="offline_captions_detected">Détection automatique (%1$s)</string>
+    <string name="offline_captions_loading">Génération des sous-titres…</string>
+    <string name="offline_captions_failed">Impossible de générer les sous-titres. Choisissez une langue et réessayez.</string>
+
+    <string name="offline_languages">Langues hors connexion</string>
+    <string name="offline_local">Les données audio et le texte restent sur cet appareil</string>
+    <string name="offline_storage">Espace utilisé : %1$s · En attente : %2$s</string>
+    <string name="offline_speech">Reconnaissance vocale</string>
+    <string name="offline_speech_tip">Les packs de reconnaissance vocale se téléchargent automatiquement à la première utilisation. Vous pouvez aussi les télécharger ici pour les utiliser hors connexion.</string>
+    <string name="offline_live_title">Afficher le texte pendant l\'enregistrement</string>
+    <string name="offline_live_summary">Envoyez votre enregistrement sous forme de message vocal ou modifiez le texte et envoyez-le à la place.</string>
+    <string name="offline_metered">Télécharger les packs de langues uniquement sur les réseaux sans limite de données</string>
+    <string name="offline_pending">En attente · %1$s</string>
+    <string name="offline_downloading">Téléchargement · %1$d%% · Touchez pour mettre en pause</string>
+    <string name="offline_available">Télécharger · %1$s</string>
+    <string name="offline_installed">Téléchargé · %1$s · Touchez pour retirer</string>
+    <string name="offline_paused">En pause · Touchez pour reprendre</string>
+    <string name="offline_failed">Échec du téléchargement · Touchez pour réessayer</string>
+    <string name="offline_remove">Retirer %1$s de cet appareil ?</string>
+    <string name="offline_detecting">Détection de la langue…</string>
+    <string name="offline_fetching">Téléchargement de %1$s · %2$d%%</string>
+    <string name="offline_pack_failed">Impossible de télécharger %1$s. Vérifiez votre connexion et réessayez.</string>
+    <string name="offline_need_wifi">Connectez-vous à un réseau sans limite de données pour télécharger cette langue.</string>
+    <string name="offline_missing_language">Reconnaissance vocale indisponible pour cette langue : %1$s.</string>
+    <string name="offline_unidentified">Impossible de détecter la langue. Sélectionnez-la manuellement.</string>
+    <string name="offline_no_speech">Aucune parole reconnue. Essayez de sélectionner la langue manuellement.</string>
+
+    <string name="live_transcript_listening">Écoute en cours… La transcription en direct reste sur cet appareil.</string>
+    <string name="live_transcript_unavailable">Transcription en direct indisponible. Vous pouvez quand même enregistrer le son.</string>
+    <string name="voice_send_as_text">Envoyer en texte</string>
+    <string name="voice_send_audio">Envoyer l\'audio</string>
+    <string name="voice_text_send_failed">Impossible d\'envoyer le texte. Votre enregistrement reste disponible.</string>
+
+
+    <string name="voice_transcribe">Transcrire</string>
+    <string name="voice_transcript_title">Transcription du message vocal</string>
+    <string name="voice_transcript_collapse">Réduire la transcription</string>
+    <string name="voice_transcript_auto">Détecter la langue</string>
+    <string name="voice_transcript_detected">Langue détectée : %1$s</string>
+    <string name="voice_transcript_downloading">Téléchargement du message vocal…</string>
+    <string name="voice_transcript_running">Transcription sur cet appareil…</string>
+    <string name="voice_transcript_failed">Impossible de transcrire ce message vocal.</string>
+</resources>

@@ -19,14 +19,9 @@ import kotlin.test.assertTrue
  * **The state that actually crashed, which is not "the list emptied".** `HeaderViewListAdapter.getItem`
  * tries headers, then the wrapped adapter, then footers: `mFooterViewInfos.get(position - adapterCount)`.
  * So `Index 0 out of bounds for length 0` says the footer list was empty and `position == adapterCount` -- the
- * slot one past the last item, for ANY item count. On 2026-09-13 the chat was backgrounded with the peer's
- * typing footer attached; the peer's next message cleared the typing state, which removed the footer from the
- * adapter but not the child view, so the list reported one position more than the adapter had. Three minutes
- * later a delivery receipt for an UNRELATED chat swept this one (`onModified` does not filter by receiver),
- * reached that last position and threw on the main thread, where the refresh had been posted from a background
- * message-state update. Recovered from the device's logcat crash buffer, from the same process that
- * then froze for 5m43s. It froze instead of crashing because a voice call had already cleared the process-wide
- * uncaught exception handler; that is a separate defect, fixed alongside this one.
+ * slot one past the last item, for ANY item count. When a chat is backgrounded with a typing footer attached,
+ * the peer's next message can remove the footer from the adapter but not the child view. A later receipt for
+ * an unrelated chat can trigger a sweep (`onModified` does not filter by receiver) and reach that stale position.
  *
  * The loop itself needs a real `ListView` and there is no Robolectric in this module, so the arithmetic is
  * extracted and executed here, and the loop's use of it is pinned at source. The pin is deliberately strict:

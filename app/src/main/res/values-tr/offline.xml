@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Çevrimdışı altyazılar</string>
+    <string name="offline_captions_off">Kapalı</string>
+    <string name="offline_captions_auto">Dili otomatik algıla</string>
+    <string name="offline_captions_detected">Otomatik (%1$s)</string>
+    <string name="offline_captions_loading">Altyazılar oluşturuluyor…</string>
+    <string name="offline_captions_failed">Altyazılar oluşturulamadı. Bir dil seçip tekrar deneyin.</string>
+
+    <string name="offline_languages">Çevrimdışı diller</string>
+    <string name="offline_local">Ses ve metin bu cihazda kalır</string>
+    <string name="offline_storage">Yüklü: %1$s · Sırada: %2$s</string>
+    <string name="offline_speech">Konuşma tanıma</string>
+    <string name="offline_speech_tip">Konuşma tanıma paketleri ilk kullanımda otomatik olarak indirilir. Çevrimdışı kullanmak için paketleri buradan da indirebilirsiniz.</string>
+    <string name="offline_live_title">Kayıt sırasında metni göster</string>
+    <string name="offline_live_summary">Kaydınızı sesli mesaj olarak gönderin veya bunun yerine metni düzenleyip gönderin.</string>
+    <string name="offline_metered">Dil paketlerini yalnızca kotasız ağlarda indir</string>
+    <string name="offline_pending">Sırada · %1$s</string>
+    <string name="offline_downloading">İndiriliyor · %1$d%% · Duraklatmak için dokunun</string>
+    <string name="offline_available">İndir · %1$s</string>
+    <string name="offline_installed">İndirildi · %1$s · Kaldırmak için dokunun</string>
+    <string name="offline_paused">Duraklatıldı · Devam etmek için dokunun</string>
+    <string name="offline_failed">İndirme başarısız oldu · Yeniden denemek için dokunun</string>
+    <string name="offline_remove">%1$s bu cihazdan kaldırılsın mı?</string>
+    <string name="offline_detecting">Dil algılanıyor…</string>
+    <string name="offline_fetching">%1$s indiriliyor · %2$d%%</string>
+    <string name="offline_pack_failed">%1$s indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="offline_need_wifi">Bu dili indirmek için kotasız bir ağa bağlanın.</string>
+    <string name="offline_missing_language">%1$s için konuşma tanıma özelliği kullanılamıyor.</string>
+    <string name="offline_unidentified">Dil belirlenemedi. Dili elle seçin.</string>
+    <string name="offline_no_speech">Konuşma algılanmadı. Dili elle seçmeyi deneyin.</string>
+
+    <string name="live_transcript_listening">Dinleniyor… Anlık metin bu cihazda kalır.</string>
+    <string name="live_transcript_unavailable">Anlık metin gösterilemiyor. Yine de ses kaydı yapabilirsiniz.</string>
+    <string name="voice_send_as_text">Metin olarak gönder</string>
+    <string name="voice_send_audio">Ses gönder</string>
+    <string name="voice_text_send_failed">Metin gönderilemedi. Kaydınız hâlâ kullanılabilir.</string>
+
+
+    <string name="voice_transcribe">Metne dönüştür</string>
+    <string name="voice_transcript_title">Sesli mesaj dökümü</string>
+    <string name="voice_transcript_collapse">Dökümü daralt</string>
+    <string name="voice_transcript_auto">Dili algıla</string>
+    <string name="voice_transcript_detected">Algılanan dil: %1$s</string>
+    <string name="voice_transcript_downloading">Sesli mesaj indiriliyor…</string>
+    <string name="voice_transcript_running">Sesli mesaj bu cihazda metne dönüştürülüyor…</string>
+    <string name="voice_transcript_failed">Bu sesli mesaj metne dönüştürülemedi.</string>
+</resources>

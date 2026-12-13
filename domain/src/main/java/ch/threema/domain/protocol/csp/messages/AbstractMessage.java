@@ -28,8 +28,7 @@ public abstract class AbstractMessage implements MessageTypeProperties, MessageF
     /**
      * F1Whisper: the sender's disappearing-messages timer for this message, carried in the
      * encrypted {@code MessageMetadata} box. See {@code f1_disappearing_timer} in
-     * {@code domain/protocol/src/csp-e2e.proto} and
-     * {@code .claude/tasks/disappearing-per-message-timer-metadata.md}.
+     * {@code domain/protocol/src/csp-e2e.proto}.
      * <p>
      * Tri-state: {@code null} = nothing advertised, {@code 0} = the sender explicitly turned the
      * timer off, {@code > 0} = the sender's timer. Never collapse {@code null} and {@code 0}.

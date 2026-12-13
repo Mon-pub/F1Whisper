@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Subtítols sense connexió</string>
+    <string name="offline_captions_off">Desactivats</string>
+    <string name="offline_captions_auto">Detectar l\'idioma automàticament</string>
+    <string name="offline_captions_detected">Detecció automàtica (%1$s)</string>
+    <string name="offline_captions_loading">S\'estan generant els subtítols…</string>
+    <string name="offline_captions_failed">No s\'han pogut generar els subtítols. Trieu un idioma i torneu-ho a provar.</string>
+
+    <string name="offline_languages">Idiomes sense connexió</string>
+    <string name="offline_local">L\'àudio i el text es queden en aquest dispositiu</string>
+    <string name="offline_storage">Espai ocupat: %1$s · A la cua: %2$s</string>
+    <string name="offline_speech">Reconeixement de veu</string>
+    <string name="offline_speech_tip">Els paquets de reconeixement de veu es descarreguen automàticament el primer cop que els feu servir. També els podeu descarregar aquí per utilitzar-los sense connexió.</string>
+    <string name="offline_live_title">Mostrar el text durant la gravació</string>
+    <string name="offline_live_summary">Envieu la gravació com a missatge de veu o editeu el text i envieu-lo en lloc de la gravació.</string>
+    <string name="offline_metered">Descarregar els paquets d\'idiomes només en xarxes sense límit de dades</string>
+    <string name="offline_pending">A la cua · %1$s</string>
+    <string name="offline_downloading">S\'està descarregant · %1$d%% · Toqueu per posar en pausa</string>
+    <string name="offline_available">Descarregar · %1$s</string>
+    <string name="offline_installed">Descarregat · %1$s · Toqueu per eliminar-lo</string>
+    <string name="offline_paused">En pausa · Toqueu per reprendre la descàrrega</string>
+    <string name="offline_failed">Error de descàrrega · Toqueu per tornar-ho a provar</string>
+    <string name="offline_remove">Voleu eliminar %1$s d\'aquest dispositiu?</string>
+    <string name="offline_detecting">S\'està detectant l\'idioma…</string>
+    <string name="offline_fetching">S\'està descarregant %1$s · %2$d%%</string>
+    <string name="offline_pack_failed">No s\'ha pogut descarregar %1$s. Comproveu la connexió i torneu-ho a provar.</string>
+    <string name="offline_need_wifi">Connecteu-vos a una xarxa sense límit de dades per descarregar aquest idioma.</string>
+    <string name="offline_missing_language">El reconeixement de veu no està disponible en %1$s.</string>
+    <string name="offline_unidentified">No s\'ha pogut identificar l\'idioma. Seleccioneu-lo manualment.</string>
+    <string name="offline_no_speech">No s\'ha reconegut cap veu. Proveu de seleccionar l\'idioma manualment.</string>
+
+    <string name="live_transcript_listening">S\'està escoltant… La transcripció en directe es queda en aquest dispositiu.</string>
+    <string name="live_transcript_unavailable">La transcripció en directe no està disponible. Podeu continuar gravant àudio.</string>
+    <string name="voice_send_as_text">Enviar com a text</string>
+    <string name="voice_send_audio">Enviar àudio</string>
+    <string name="voice_text_send_failed">No s\'ha pogut enviar el text. La gravació continua disponible.</string>
+
+
+    <string name="voice_transcribe">Transcriure</string>
+    <string name="voice_transcript_title">Transcripció del missatge de veu</string>
+    <string name="voice_transcript_collapse">Replegar la transcripció</string>
+    <string name="voice_transcript_auto">Detectar l\'idioma</string>
+    <string name="voice_transcript_detected">Idioma detectat: %1$s</string>
+    <string name="voice_transcript_downloading">S\'està descarregant el missatge de veu…</string>
+    <string name="voice_transcript_running">S\'està transcrivint en aquest dispositiu…</string>
+    <string name="voice_transcript_failed">No s\'ha pogut transcriure aquest missatge de veu.</string>
+</resources>

@@ -240,6 +240,7 @@ class SettingsSummaryFragment : ThreemaPreferenceFragment(), GenericAlertDialog.
         val prefKey = when (requireActivity().intent.getSerializableExtraCompat<InitialScreen>(EXTRA_INITIAL_SCREEN)) {
             InitialScreen.NOTIFICATIONS -> "pref_key_notifications"
             InitialScreen.MEDIA -> "pref_key_particular_settings"
+            InitialScreen.OFFLINE_LANGUAGES -> "pref_key_offline_languages"
             InitialScreen.SECURITY -> "pref_key_security"
             null -> "pref_key_privacy"
         }

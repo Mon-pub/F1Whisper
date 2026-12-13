@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_languages">Offline languages</string>
+    <string name="offline_local">Audio and text stay on this device</string>
+    <string name="offline_storage">Installed: %1$s · Queued: %2$s</string>
+    <string name="offline_speech">Speech recognition</string>
+    <string name="offline_speech_tip">Speech packs download automatically on first use. You can also download them here for offline use.</string>
+    <string name="offline_live_title">Show text while recording</string>
+    <string name="offline_live_summary">Send your recording as a voice message or edit and send the text instead.</string>
+    <string name="offline_metered">Download language packs only on unmetered networks</string>
+    <string name="offline_pending">Queued · %1$s</string>
+    <string name="offline_downloading">Downloading · %1$d%% · Tap to pause</string>
+    <string name="offline_available">Download · %1$s</string>
+    <string name="offline_installed">Downloaded · %1$s · Tap to remove</string>
+    <string name="offline_paused">Paused · Tap to resume</string>
+    <string name="offline_failed">Download failed · Tap to retry</string>
+    <string name="offline_remove">Remove %1$s from this device?</string>
+    <string name="offline_detecting">Detecting language…</string>
+    <string name="offline_fetching">Downloading %1$s · %2$d%%</string>
+    <string name="offline_pack_failed">Couldn’t download %1$s. Check your connection and try again.</string>
+    <string name="offline_need_wifi">Connect to an unmetered network to download this language.</string>
+    <string name="offline_missing_language">Speech recognition isn’t available for %1$s.</string>
+    <string name="offline_unidentified">Couldn’t identify the language. Select it manually.</string>
+    <string name="offline_no_speech">No speech recognized. Try selecting the language manually.</string>
+</resources>

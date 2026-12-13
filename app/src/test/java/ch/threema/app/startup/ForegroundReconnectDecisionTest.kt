@@ -17,14 +17,12 @@ import kotlin.test.assertTrue
  *
  * These tests pin both halves of the replacement rule: it must act on the two genuinely dead states,
  * and it must NOT act on the two "something is already happening" states.
- *
- * Design: `.claude/tasks/connection-wedge-hardening-and-diagnostics.md` (task 6).
  */
 class ForegroundReconnectDecisionTest {
 
     @Test
     fun `reconnects on the wedge`() {
-        // The reported bug. The old check gated on LOGGED_IN and was structurally blind to it.
+        // The old check gated on LOGGED_IN and missed a disconnected client.
         assertTrue(
             ForegroundReconnectDecision.shouldRequestReconnect(ConnectionLiveness.DOWN_NOT_RETRYING),
         )

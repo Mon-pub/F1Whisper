@@ -33,6 +33,12 @@
         app:key="pref_key_particular_settings"
         app:title="@string/prefs_media_title" />
     <Preference
+        app:fragment="ch.threema.app.preference.SettingsOfflineLanguagesFragment"
+        app:icon="@drawable/ic_language_outline"
+        app:key="pref_key_offline_languages"
+        app:summary="@string/offline_speech"
+        app:title="@string/offline_languages" />
+    <Preference
         app:icon="@drawable/ic_sync"
         app:isPreferenceVisible="false"
         app:key="@string/preferences__backup_center"

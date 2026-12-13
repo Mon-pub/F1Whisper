@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Offline-Untertitel</string>
+    <string name="offline_captions_off">Usgschalte</string>
+    <string name="offline_captions_auto">Sprach automatisch erkenne</string>
+    <string name="offline_captions_detected">Automatisch (%1$s)</string>
+    <string name="offline_captions_loading">Untertitel werded erstellt…</string>
+    <string name="offline_captions_failed">D\'Untertitel händ nöd chöne erstellt werde. Wähled Sie e Sprach und versueched Sie\'s nomal.</string>
+
+    <string name="offline_languages">Offline-Sprache</string>
+    <string name="offline_local">Audio und Text bliibed uf dem Grät</string>
+    <string name="offline_storage">Installiert: %1$s · I de Warteschlange: %2$s</string>
+    <string name="offline_speech">Spracherkennig</string>
+    <string name="offline_speech_tip">Sprachpaket werded automatisch abeglade, wänn Sie sie s\'erscht Mal bruched. Sie chönd sie au da abelade, zum sie offline z\'bruuche.</string>
+    <string name="offline_live_title">Text während de Ufnahm aazeige</string>
+    <string name="offline_live_summary">Schicked Sie d\'Ufnahm als Sprachnachricht oder bearbeitet und schicked Sie stattdesse de Text.</string>
+    <string name="offline_metered">Sprachpaket nur über Netzwerk ohni Datelimite abelade</string>
+    <string name="offline_pending">I de Warteschlange · %1$s</string>
+    <string name="offline_downloading">Wird abeglade · %1$d%% · Zum Pausiere tippe</string>
+    <string name="offline_available">Abelade · %1$s</string>
+    <string name="offline_installed">Abeglade · %1$s · Zum Entferne tippe</string>
+    <string name="offline_paused">Pausiert · Zum Wiiterlade tippe</string>
+    <string name="offline_failed">Download fehlgschlage · Zum nomal Versueche tippe</string>
+    <string name="offline_remove">%1$s vo dem Grät entferne?</string>
+    <string name="offline_detecting">Sprach wird erkennt…</string>
+    <string name="offline_fetching">%1$s wird abeglade · %2$d%%</string>
+    <string name="offline_pack_failed">%1$s hät nöd chöne abeglade werde. Prüefed Sie Ihri Verbindig und versueched Sie\'s nomal.</string>
+    <string name="offline_need_wifi">Verbinded Sie sich mit eme Netzwerk ohni Datelimite, zum die Sprach z\'abelade.</string>
+    <string name="offline_missing_language">Für %1$s isch kei Spracherkennig verfüegbar.</string>
+    <string name="offline_unidentified">D\'Sprach hät nöd chöne erkennt werde. Wähled Sie sie manuell us.</string>
+    <string name="offline_no_speech">Kei Sprach erkennt. Versueched Sie, d\'Sprach manuell uszwähle.</string>
+
+    <string name="live_transcript_listening">Lose zue… De iibländeti Text bliibt uf dem Grät.</string>
+    <string name="live_transcript_unavailable">D\'Live-Transkription isch nöd verfüegbar. Sie chönd wiiterhin Audio ufneh.</string>
+    <string name="voice_send_as_text">Als Text schicke</string>
+    <string name="voice_send_audio">Audio schicke</string>
+    <string name="voice_text_send_failed">De Text hät nöd chöne gschickt werde. Ihri Ufnahm isch wiiterhin verfüegbar.</string>
+
+
+    <string name="voice_transcribe">Transkribiere</string>
+    <string name="voice_transcript_title">Transkript vo de Sprachnachricht</string>
+    <string name="voice_transcript_collapse">Transkript iiklappe</string>
+    <string name="voice_transcript_auto">Sprach erkenne</string>
+    <string name="voice_transcript_detected">Erkennt: %1$s</string>
+    <string name="voice_transcript_downloading">Sprachnachricht wird abeglade…</string>
+    <string name="voice_transcript_running">Sprachnachricht wird uf dem Grät transkribiert…</string>
+    <string name="voice_transcript_failed">Die Sprachnachricht hät nöd chöne transkribiert werde.</string>
+</resources>

@@ -10,13 +10,22 @@ import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ch.threema.app.R
+import ch.threema.app.actions.SendAction
+import ch.threema.app.actions.TextMessageSendAction
 import ch.threema.app.messagereceiver.MessageReceiver
+import ch.threema.app.offline.LivePreview
+import ch.threema.app.offline.LiveTranscript
+import ch.threema.app.offline.LiveWords
+import ch.threema.app.offline.OfflineLanguageException
+import ch.threema.app.offline.OfflinePacks
+import ch.threema.app.offline.OfflineSpeech
 import ch.threema.app.preference.service.PreferenceService
 import ch.threema.app.services.FileService
 import ch.threema.app.services.MessageService
 import ch.threema.app.ui.MediaItem
 import ch.threema.app.utils.MediaPlayerStateWrapper
 import ch.threema.app.utils.MimeUtil
+import ch.threema.app.utils.QuoteUtil
 import ch.threema.app.voicemessage.VoiceRecorderActivity.Companion.VOICE_MESSAGE_FILE_EXTENSION
 import ch.threema.base.utils.getThreemaLogger
 import ch.threema.logging.logAndReportError
@@ -25,18 +34,22 @@ import java.io.IOException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private val logger = getThreemaLogger("VoiceRecorderViewModel")
+
+internal enum class TranscriptMode { Voice, Preparing, Editing, Sending }
 
 class VoiceRecorderViewModel(
     private val appContext: Context,
@@ -46,11 +59,33 @@ class VoiceRecorderViewModel(
     private val messageReceiver: MessageReceiver<*>,
 ) : ViewModel() {
 
-    private val _events: MutableSharedFlow<VoiceRecorderViewModelEvent> = MutableSharedFlow()
-    val events: SharedFlow<VoiceRecorderViewModelEvent> = _events
+    // Recognition may finish while the Activity is stopped. Deliver the send result once on return.
+    private val _events = Channel<VoiceRecorderViewModelEvent>(Channel.BUFFERED)
+    val events = _events.receiveAsFlow()
 
     private val _state: MutableStateFlow<VoiceRecorderScreenState> = MutableStateFlow(VoiceRecorderScreenState.initial())
     val state: StateFlow<VoiceRecorderScreenState> = _state
+
+    // Keep speech out of the logged screen state, saved state and outgoing MediaItem.
+    private val _livePreview = MutableStateFlow<LivePreview?>(null)
+    internal val livePreview: StateFlow<LivePreview?> = _livePreview
+    private val _transcriptMode = MutableStateFlow(TranscriptMode.Voice)
+    internal val transcriptMode: StateFlow<TranscriptMode> = _transcriptMode
+    internal var textDraft = ""
+    private var sendWhenReady = false
+    private var transcript: LiveTranscript? = null
+    private var preparing: Job? = null
+    private var finalText: String? = null
+
+    @Volatile
+    private var sendingAudio = false
+
+    @Volatile
+    internal var micLevel = 0f
+        private set
+
+    private var liveRecorder: LiveAudioRecorder? = null
+    private var afterLiveStop: (() -> Unit)? = null
 
     // F1Whisper: user-chosen trim window (start/end, in ms). Defaults to no trim (the full clip).
     // [trimEndMs] == TRIM_END_UNSET means "until the end of the recording".
@@ -71,19 +106,19 @@ class VoiceRecorderViewModel(
     private val onStopRecordingListener = object : AudioRecorder.OnStopListener {
         override fun onRecordingReachedMaxDuration() {
             viewModelScope.launch {
-                _events.emit(VoiceRecorderViewModelEvent.RecorderReachedMaxDuration)
+                _events.send(VoiceRecorderViewModelEvent.RecorderReachedMaxDuration)
             }
         }
 
         override fun onRecordingReachedMaxFileSize() {
             viewModelScope.launch {
-                _events.emit(VoiceRecorderViewModelEvent.RecorderReachedMaxFileSize)
+                _events.send(VoiceRecorderViewModelEvent.RecorderReachedMaxFileSize)
             }
         }
 
         override fun onRecordingError() {
             viewModelScope.launch {
-                _events.emit(VoiceRecorderViewModelEvent.RecorderError)
+                _events.send(VoiceRecorderViewModelEvent.RecorderError)
             }
         }
     }
@@ -99,26 +134,26 @@ class VoiceRecorderViewModel(
                 createAudioOutputFile()
             } catch (e: IOException) {
                 logger.error("Failed to create temp audio file", e)
-                _events.emit(VoiceRecorderViewModelEvent.FailedToCreateAudioOutputFile)
+                _events.send(VoiceRecorderViewModelEvent.FailedToCreateAudioOutputFile)
                 return@launch
             }
             if (!outputFile.exists()) {
                 logger.logAndReportError("Output file {} does not exist after creating it", outputFile)
-                _events.emit(VoiceRecorderViewModelEvent.FailedToOpenAudioRecorder)
+                _events.send(VoiceRecorderViewModelEvent.FailedToOpenAudioRecorder)
                 return@launch
             }
             logger.info("Created recording output file {}", outputFile)
-            val audioRecorder = AudioRecorder().apply {
-                setOnStopListener(onStopRecordingListener)
-            }
             try {
-                mediaRecorder = audioRecorder.prepare(outputFile)
-                    .also { mediaRecorder ->
-                        mediaRecorder.start()
-                        logger.info("Started recording with {}", mediaRecorder)
+                if (!startLiveRecording(outputFile)) {
+                    val audioRecorder = AudioRecorder().apply {
+                        setOnStopListener(onStopRecordingListener)
                     }
+                    mediaRecorder = audioRecorder.prepare(outputFile)
+                    mediaRecorder?.start()
+                }
             } catch (e: Exception) {
-                _events.emit(VoiceRecorderViewModelEvent.FailedToOpenAudioRecorder)
+                _livePreview.value = null
+                _events.send(VoiceRecorderViewModelEvent.FailedToOpenAudioRecorder)
                 logger.error("AudioRecorder exception occurred", e)
                 runCatching {
                     mediaRecorder?.reset()
@@ -135,6 +170,185 @@ class VoiceRecorderViewModel(
                 ),
             )
             startOrResumeRecordingTimer()
+        }
+    }
+
+    private fun startLiveRecording(file: File): Boolean {
+        val enabled = try {
+            OfflinePacks.liveEnabled(appContext)
+        } catch (e: Exception) {
+            logger.warn("Cannot check live speech availability; using MediaRecorder", e)
+            false
+        }
+        if (!enabled) return false
+        _livePreview.value = LivePreview.Detecting
+        val stream = LiveTranscript(appContext, viewModelScope) { _livePreview.value = it }
+        transcript = stream
+        val recorder = LiveAudioRecorder(stream, onLevel = { micLevel = it }) { result ->
+            viewModelScope.launch {
+                liveRecorder = null
+                stopping = false
+                micLevel = 0f
+                val next = afterLiveStop
+                afterLiveStop = null
+                if (result == LiveAudioRecorder.End.ERROR) {
+                    cancelTranscript()
+                    _state.value = VoiceRecorderScreenState.initial()
+                    _events.send(VoiceRecorderViewModelEvent.RecorderError)
+                    return@launch
+                }
+                _state.update { it.copy(mediaState = MediaState.FinishedRecording(file)) }
+                if (transcript != null) prepareTranscript(file)
+                if (next != null) {
+                    next()
+                } else if (result == LiveAudioRecorder.End.LIMIT && _transcriptMode.value == TranscriptMode.Voice) {
+                    _events.send(VoiceRecorderViewModelEvent.RecorderReachedMaxFileSize)
+                }
+            }
+        }
+        return try {
+            recorder.start(file)
+            liveRecorder = recorder
+            true
+        } catch (e: Exception) {
+            logger.warn("Live capture unavailable; using MediaRecorder", e)
+            transcript = null
+            _livePreview.value = LivePreview.Unavailable
+            false
+        }
+    }
+
+    // Never open the output for trim, playback or send until the worker has finalized the MP4.
+    private var stopping = false
+
+    private fun stopLiveRecording(keepTranscript: Boolean = true, next: (() -> Unit)? = null) {
+        if (stopping) return
+        stopping = true
+        afterLiveStop = next
+        recordingTimerJob?.cancel()
+        liveRecorder?.stop(keepTranscript)
+        if (!keepTranscript) cancelTranscript()
+    }
+
+    // Keep the full text in the ViewModel only. The animated live preview is a short rolling
+    // window and may still contain provisional words when the user taps Send as text.
+    private fun prepareTranscript(file: File, trimmed: Boolean = false) {
+        preparing?.cancel()
+        finalText = null
+        val source = transcript
+        val start = trimStartMs
+        val end = trimEndMs.takeUnless { it == TRIM_END_UNSET } ?: Long.MAX_VALUE
+        preparing = viewModelScope.launch {
+            try {
+                if (trimmed) delay(350)
+                val streamed = try {
+                    if (trimmed) null else source?.awaitText()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: IllegalStateException) {
+                    // A very short recording may end before live language detection is confident.
+                    null
+                }
+                val complete = streamed ?: run {
+                    var words = ""
+                    OfflineSpeech.transcribe(
+                        appContext,
+                        file,
+                        language = null,
+                        onStatus = { _livePreview.value = LivePreview.Status(it) },
+                        onUpdate = { text, _ -> words = text },
+                        startMs = start,
+                        endMs = end,
+                    )
+                    words
+                }
+                check(complete.isNotBlank())
+                finalText = complete
+                _livePreview.value = LivePreview.Words(complete.takeLast(LiveWords.PREVIEW_LENGTH), "")
+                if (_transcriptMode.value == TranscriptMode.Preparing) useFinalText(complete)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: LinkageError) {
+                _livePreview.value = LivePreview.Unavailable
+                _transcriptMode.value = TranscriptMode.Voice
+            } catch (e: Exception) {
+                _livePreview.value = LivePreview.Status(
+                    (e as? OfflineLanguageException)?.message ?: appContext.getString(R.string.offline_no_speech),
+                )
+                _transcriptMode.value = TranscriptMode.Voice
+            } finally {
+                if (source === transcript) transcript = null
+            }
+        }
+    }
+
+    private fun cancelTranscript() {
+        preparing?.cancel()
+        transcript?.cancel()
+        transcript = null
+        finalText = null
+        textDraft = ""
+        _livePreview.value = null
+    }
+
+    internal fun useTranscript(sendNow: Boolean) {
+        if (_state.value.listenOnce || sendingAudio || afterLiveStop != null || _transcriptMode.value != TranscriptMode.Voice) return
+        val media = _state.value.mediaState
+        val file = media.file ?: return
+        if (media is MediaState.Playback) pausePlayback()
+        sendWhenReady = sendNow
+        _transcriptMode.value = TranscriptMode.Preparing
+        when {
+            liveRecorder != null -> stopLiveRecording()
+            finalText != null -> useFinalText(checkNotNull(finalText))
+            preparing?.isActive == true -> Unit
+            else -> {
+                if (media is MediaState.Record) stopRecording()
+                prepareTranscript(file)
+            }
+        }
+    }
+
+    private fun useFinalText(complete: String) {
+        textDraft = complete
+        _transcriptMode.value = TranscriptMode.Editing
+        if (sendWhenReady) sendEditedText()
+    }
+
+    internal fun cancelTextEdit() {
+        if (_transcriptMode.value == TranscriptMode.Sending) return
+        sendWhenReady = false
+        textDraft = ""
+        _transcriptMode.value = TranscriptMode.Voice
+    }
+
+    internal fun sendEditedText() {
+        if (_transcriptMode.value != TranscriptMode.Editing || textDraft.isBlank() || _state.value.listenOnce) return
+        val file = _state.value.mediaState.file ?: return
+        val body = textDraft.trim()
+        val text = replyQuoteApiMessageId?.let { QuoteUtil.quote(body, it) } ?: body
+        _transcriptMode.value = TranscriptMode.Sending
+        releaseMediaPlayer()
+        _state.update { it.copy(mediaState = MediaState.FinishedRecording(file)) }
+        viewModelScope.launch {
+            // Same split, distribution-list and delivery behavior as a typed chat message.
+            val sent = try {
+                withContext(Dispatchers.IO) {
+                    TextMessageSendAction.getInstance().sendTextMessage(arrayOf(messageReceiver), text, object : SendAction.ActionHandler {})
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                false
+            }
+            if (sent) {
+                cancelTranscript()
+                if (!file.delete()) logger.warn("Could not remove unused voice recording")
+                _events.send(VoiceRecorderViewModelEvent.Sent)
+            } else {
+                _transcriptMode.value = TranscriptMode.Editing
+                _events.send(VoiceRecorderViewModelEvent.TextSendFailed)
+            }
         }
     }
 
@@ -164,12 +378,14 @@ class VoiceRecorderViewModel(
     }
 
     fun pauseRecording() {
+        if (stopping) return
         val currentMediaRecordState = _state.value.mediaState
         if (currentMediaRecordState !is MediaState.Record || !currentMediaRecordState.isRecording) {
             return
         }
         logger.info("Pause recording")
         try {
+            liveRecorder?.pause()
             mediaRecorder?.pause()
         } catch (e: Exception) {
             logger.error("Exception while pausing recording", e)
@@ -182,12 +398,14 @@ class VoiceRecorderViewModel(
     }
 
     fun resumeRecording() {
+        if (stopping) return
         val currentMediaRecordState = _state.value.mediaState
         if (currentMediaRecordState !is MediaState.Record || currentMediaRecordState.isRecording) {
             return
         }
         logger.info("Resume recording")
         try {
+            liveRecorder?.resume()
             mediaRecorder?.resume()
         } catch (e: Exception) {
             logger.error("Exception while resuming recording", e)
@@ -201,6 +419,10 @@ class VoiceRecorderViewModel(
     }
 
     fun stopRecording() {
+        if (liveRecorder != null) {
+            stopLiveRecording()
+            return
+        }
         val currentMediaRecordState = _state.value.mediaState
         if (currentMediaRecordState !is MediaState.Record) {
             return
@@ -226,6 +448,10 @@ class VoiceRecorderViewModel(
                         file = audioOutputFile,
                     ),
                 )
+            }
+            // MediaRecorder fallback has no PCM tap. Decode its completed file on review.
+            if (_livePreview.value == LivePreview.Unavailable && _transcriptMode.value == TranscriptMode.Voice) {
+                prepareTranscript(audioOutputFile)
             }
         }
     }
@@ -270,7 +496,7 @@ class VoiceRecorderViewModel(
                         }
                     }
                     viewModelScope.launch {
-                        _events.emit(VoiceRecorderViewModelEvent.PlaybackFinished(player.duration))
+                        _events.send(VoiceRecorderViewModelEvent.PlaybackFinished(player.duration))
                     }
                 }
                 prepare()
@@ -278,7 +504,7 @@ class VoiceRecorderViewModel(
             this@VoiceRecorderViewModel.mediaPlayer = mediaPlayer
         } catch (e: Exception) {
             viewModelScope.launch {
-                _events.emit(VoiceRecorderViewModelEvent.FailedToPlayRecording)
+                _events.send(VoiceRecorderViewModelEvent.FailedToPlayRecording)
             }
             logger.error("Failed to play recording", e)
             releaseMediaPlayer()
@@ -360,13 +586,26 @@ class VoiceRecorderViewModel(
      * (or the full duration) to keep the whole clip.
      */
     fun setTrimWindow(startMs: Long, endMs: Long) {
+        if (trimStartMs == startMs && trimEndMs == endMs) return
         trimStartMs = startMs.coerceAtLeast(0L)
         trimEndMs = endMs
+        if (_livePreview.value != null && _transcriptMode.value == TranscriptMode.Voice) {
+            val file = _state.value.mediaState.file ?: return
+            cancelTranscript()
+            _livePreview.value = LivePreview.Detecting
+            prepareTranscript(file, trimmed = true)
+        }
     }
 
     fun send() {
+        if (_transcriptMode.value != TranscriptMode.Voice || sendingAudio) return
+        if (liveRecorder != null) {
+            stopLiveRecording(keepTranscript = false, next = ::send)
+            return
+        }
         val currentMediaState = _state.value.mediaState
         if (currentMediaState is MediaState.Record) {
+            cancelTranscript()
             stopRecording()
         } else if (currentMediaState is MediaState.Playback) {
             releaseMediaPlayer()
@@ -375,7 +614,7 @@ class VoiceRecorderViewModel(
         val file = currentMediaState.file ?: run {
             logger.warn("Audio output file is null")
             viewModelScope.launch {
-                _events.emit(VoiceRecorderViewModelEvent.FailedToDetermineDuration)
+                _events.send(VoiceRecorderViewModelEvent.FailedToDetermineDuration)
             }
             return
         }
@@ -384,13 +623,15 @@ class VoiceRecorderViewModel(
         val startMs = trimStartMs
         val endMs = trimEndMs
         val listenOnce = _state.value.listenOnce
+        sendingAudio = true
 
         // Determining the duration (MediaPlayer) and the lossless crop (MediaExtractor/MediaMuxer)
         // are I/O-bound, so run them off the main thread.
         viewModelScope.launch(Dispatchers.IO) {
             val audioFileDuration = getDurationFromFile(file)
             if (audioFileDuration == Duration.ZERO) {
-                _events.emit(VoiceRecorderViewModelEvent.FailedToDetermineDuration)
+                sendingAudio = false
+                _events.send(VoiceRecorderViewModelEvent.FailedToDetermineDuration)
                 return@launch
             }
 
@@ -449,7 +690,8 @@ class VoiceRecorderViewModel(
                 /* messageReceivers = */
                 listOf(messageReceiver),
             )
-            _events.emit(VoiceRecorderViewModelEvent.Sent)
+            withContext(Dispatchers.Main) { cancelTranscript() }
+            _events.send(VoiceRecorderViewModelEvent.Sent)
         }
     }
 
@@ -488,34 +730,40 @@ class VoiceRecorderViewModel(
      * user intended to share. Mirrors MessageServiceImpl.showAudioTrimFailedAndAbort().
      */
     private suspend fun abortSendAfterTrimFailure(recordingFile: File, @StringRes messageRes: Int) {
+        sendingAudio = false
         _state.value = _state.value.copy(
             mediaState = MediaState.FinishedRecording(file = recordingFile),
         )
-        _events.emit(VoiceRecorderViewModelEvent.TrimFailedSendAborted(messageRes))
+        _events.send(VoiceRecorderViewModelEvent.TrimFailedSendAborted(messageRes))
     }
 
     fun discard(force: Boolean = false) {
+        if (_transcriptMode.value != TranscriptMode.Voice || sendingAudio) return
+        if (liveRecorder != null) {
+            stopLiveRecording(keepTranscript = !force) { discard(force) }
+            return
+        }
         viewModelScope.launch {
             when (val currentMediaState = _state.value.mediaState) {
                 is MediaState.Record -> {
                     stopRecording()
                     if (currentMediaState.duration >= discardConfirmationThresholdDuration && !force) {
-                        _events.emit(VoiceRecorderViewModelEvent.ConfirmationRequiredToDiscard)
+                        _events.send(VoiceRecorderViewModelEvent.ConfirmationRequiredToDiscard)
                     } else {
-                        _events.emit(VoiceRecorderViewModelEvent.Discarded)
+                        _events.send(VoiceRecorderViewModelEvent.Discarded)
                     }
                 }
                 is MediaState.FinishedRecording -> {
                     val duration = getDurationFromFile(currentMediaState.file)
                     if (duration >= discardConfirmationThresholdDuration && !force) {
-                        _events.emit(VoiceRecorderViewModelEvent.ConfirmationRequiredToDiscard)
+                        _events.send(VoiceRecorderViewModelEvent.ConfirmationRequiredToDiscard)
                     } else {
-                        _events.emit(VoiceRecorderViewModelEvent.Discarded)
+                        _events.send(VoiceRecorderViewModelEvent.Discarded)
                     }
                 }
                 is MediaState.Playback -> {
                     releaseMediaPlayer()
-                    _events.emit(VoiceRecorderViewModelEvent.Discarded)
+                    _events.send(VoiceRecorderViewModelEvent.Discarded)
                 }
             }
         }
@@ -625,6 +873,8 @@ class VoiceRecorderViewModel(
     }
 
     override fun onCleared() {
+        liveRecorder?.stop()
+        cancelTranscript()
         releaseMediaRecorder()
         releaseMediaPlayer()
     }

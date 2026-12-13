@@ -105,7 +105,7 @@ public final class ListenOnceEnforcer {
             } catch (Exception e) {
                 logger.error("Failed to claim listen-once message before playback", e);
             } finally {
-                // The owner-approved tradeoff, unchanged: playback proceeds even when the claim could not be written.
+                // Playback proceeds even when the claim could not be written.
                 // Refusing to play would turn a database hiccup into a permanently unplayable voice message, and the
                 // window it leaves is a single failed write - the next successful playback claims again.
                 RuntimeUtil.runOnUiThread(onClaimed);

@@ -13,8 +13,6 @@ import kotlin.test.assertNull
  *
  * The three result shapes are NOT interchangeable: `null` = store nothing, `0` = the sender explicitly said OFF (never fall
  * back), `> 0` = freeze here. See [DisappearingFreezeDecision]'s KDoc for what breaks when `0` and `null` are collapsed.
- *
- * Design: `.claude/tasks/disappearing-per-message-timer-metadata.md`.
  */
 class DisappearingFreezeDecisionTest {
 
@@ -168,14 +166,14 @@ class DisappearingFreezeDecisionTest {
         )
     }
 
-    // ---- advertised = 30: the reported-bug case. A local OFF must not rescue the sender's timed messages. ----
+    // ---- advertised = 30: a local OFF must not rescue the sender's timed messages. ----
 
     @Test
     fun `advertised 30 with local null freezes at 30`() {
         assertEquals(
             30,
             DisappearingFreezeDecision.resolveIncomingTimer(30, null),
-            "advertised=30, local=null: THE REPORTED BUG — a recipient's OFF must not un-time the sender's message",
+            "advertised=30, local=null: a recipient's OFF must not un-time the sender's message",
         )
     }
 
@@ -184,7 +182,7 @@ class DisappearingFreezeDecisionTest {
         assertEquals(
             30,
             DisappearingFreezeDecision.resolveIncomingTimer(30, 0),
-            "advertised=30, local=0: THE REPORTED BUG — a recipient's OFF must not un-time the sender's message",
+            "advertised=30, local=0: a recipient's OFF must not un-time the sender's message",
         )
     }
 
@@ -206,7 +204,7 @@ class DisappearingFreezeDecisionTest {
         )
     }
 
-    // ---- advertised = 300: the same-burst ordering race from p2:4404-4520. ----
+    // ---- advertised = 300: the same-burst ordering race. ----
 
     @Test
     fun `advertised 300 with local null freezes at 300`() {

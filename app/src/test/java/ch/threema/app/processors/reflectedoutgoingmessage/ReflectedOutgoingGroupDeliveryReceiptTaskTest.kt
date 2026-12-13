@@ -40,8 +40,8 @@ import org.junit.Rule
  * with `unknown or unsupported delivery receipt type` for DELIVERED and READ, before the target message was even
  * looked up. Android's own read path announces a group read twice - the peer receipt AND a separate
  * `reflectGroupReadToLinkedDevices` - so phone-to-Desktop worked; Desktop with read receipts enabled sends only the
- * group receipt, which lands here. 29 such receipts were dropped in 13 days of device logs, each costing the read
- * state, the first-read disappearing countdown and the notification cancel.
+ * group receipt, which lands here. Dropping it loses the read state, the first-read disappearing countdown
+ * and the notification cancel.
  */
 class ReflectedOutgoingGroupDeliveryReceiptTaskTest {
 

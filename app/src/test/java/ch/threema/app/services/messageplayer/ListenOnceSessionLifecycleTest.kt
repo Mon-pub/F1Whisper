@@ -22,8 +22,7 @@ import kotlin.test.assertTrue
  * so leaving the chat, a controller disconnect, a playback error, an idle transition or the service being destroyed all
  * ended the session with the registry still naming an owner. The durable row stayed claimed-and-unburned, and the
  * bubble's repair path correctly refused to finish it, because a live owner means the claim is not abandoned. Nothing
- * recovered until process death. In the supplied trace, incoming 3476 and the 1:1 control 998 both ended exactly there:
- * claimed, playback begun, chat left, media service stopped, no burn and no release.
+ * recovered until process death.
  *
  * These drive [ListenOnceSessionDecision] - the state machine the production paths call rather than restate - together
  * with the real [ListenOnceOwnership] registry, so the settlement, the idempotence and the ownership interplay are all
@@ -146,7 +145,7 @@ class ListenOnceSessionLifecycleTest {
 
     @Test
     fun `a chat exit after audible playback burns and releases, exactly as a natural end does`() {
-        // The trace's failing case. Nothing about the settlement depends on WHICH route ended the session, which is
+        // Nothing about the settlement depends on WHICH route ended the session, which is
         // the point: the rule used to live at one call site and the other five had none.
         assertEquals(
             ListenOnceSettlement.BURN_AND_RELEASE,

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ch.threema.app.offline.VoiceTranscriptView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/voice_transcript"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+    <TextView
+        android:id="@+id/voice_transcript_body"
+        style="@style/Threema.Bubble.Text.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:breakStrategy="simple"
+        android:hyphenationFrequency="none"
+        android:lineSpacingExtra="2dp"
+        android:paddingTop="4dp"
+        android:saveEnabled="false"
+        android:textDirection="firstStrong" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:alpha="0.82"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/voice_transcript_label"
+                style="@style/Threema.Bubble.Text.Body.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="40dp"
+                android:accessibilityLiveRegion="polite"
+                android:background="?attr/selectableItemBackground"
+                android:drawableEnd="@drawable/ic_voice_language"
+                android:drawablePadding="3dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center_vertical"
+                android:saveEnabled="false" />
+
+        </FrameLayout>
+
+        <ImageButton
+            android:id="@+id/voice_transcript_copy"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/copy_message_action"
+            android:padding="11dp"
+            android:scaleType="fitCenter"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_content_copy_outline" />
+
+    </LinearLayout>
+
+</ch.threema.app.offline.VoiceTranscriptView>

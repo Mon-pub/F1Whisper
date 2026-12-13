@@ -11,8 +11,6 @@ import kotlin.test.assertTrue
  *
  * The decision is small enough to be total, so every case is asserted explicitly (never looped) and every case gets its own
  * test, so a failure names the exact state that broke.
- *
- * Design: `.claude/tasks/disappearing-timer-1to1-shared-lww.md`.
  */
 class DisappearingTimerConvergenceTest {
 

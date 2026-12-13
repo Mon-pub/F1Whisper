@@ -12,12 +12,6 @@ import kotlin.test.assertTrue
  * Each peer is a tiny in-test holder of the shared conversation timer, driven purely through
  * [DisappearingTimerConvergence]. No Android, no mocks, no `ServiceManager`, so the whole state machine is exercised on the
  * JVM.
- *
- * The sequences replay two defects reported from paired peer debug logs: the original 2026-07-29 report (peer1 `12:56:42`
- * OFF followed by `12:57:11` "mirroring peer timer 30s", plus the premature deletions at `peer2/debug_log.txt:3187` and
- * `:4425`), and Finding 2 from the re-test on the LWW build (`/tmp/lww/p1` `debug_log.txt:2579`).
- *
- * Design: `.claude/tasks/disappearing-timer-1to1-shared-lww.md`.
  */
 class DisappearingTimerConvergenceScenarioTest {
 
@@ -80,38 +74,31 @@ class DisappearingTimerConvergenceScenarioTest {
         if (sharedField == null || sharedField <= 0) null else sharedField
 
     /**
-     * FINDING 2 — THE REPORTED BUG, replayed from the two-phone logs verbatim.
-     *
-     * User's words: *"when one changes the timer to off and it was not the setter it fails."* The build that gated the
-     * adopt on "does this differ from what the peer last advertised?" dropped p2's genuine OFF, because p2's state had
-     * moved 30 → OFF **without advertising in between** — it reached 30 by ADOPTING p1's 30, so its `0` merely coincided
-     * with the `0` it had itself advertised two minutes earlier. Log proof, `p1/debug_log.txt:2579`:
-     * `0s (previously advertised 0, shared was 30), genuineChange=false ... shared timer now 30`.
-     *
-     * With the adopt unconditional, the same four steps converge.
+     * After p2 silently adopts p1's timer, p2 can turn it off again. The two OFF advertisements are
+     * identical on the wire, but the second one changes the shared timer.
      */
     @Test
     fun peerOffConvergesAfterThePeerSilentlyAdoptedOurValue() {
         val p1 = Peer("p1")
         val p2 = Peer("p2")
 
-        // 05:48:13 — p1 receives OFF from p2 and adopts it.
+        // p1 receives OFF from p2 and adopts it.
         p1.receiveAdvertisement(p2.setTimerLocally(0))
         assertNull(p1.shared, "p1 must be OFF after adopting p2's OFF, state was $p1")
 
-        // 05:48:36 — p1's user sets 30. p2 adopts it; adopting never advertises, so p2 goes silent at 30.
+        // p1 sets 30. p2 adopts it without advertising.
         val statusRowForThirty = p2.receiveAdvertisement(p1.setTimerLocally(30))
         assertTrue(statusRowForThirty, "p2's timer moved off -> 30, so it must show a status row, state was $p2")
         assertEquals(30, p1.shared, "precondition: p1 holds 30, state was $p1")
         assertEquals(30, p2.shared, "precondition: p2 silently adopted 30, state was $p2")
 
-        // 05:49:03 — p2's user turns the timer OFF. This is a genuine 30 -> OFF change and must land on p1.
+        // p2 turns the timer OFF. This is a genuine 30 -> OFF change and must land on p1.
         val statusRowForOff = p1.receiveAdvertisement(p2.setTimerLocally(0))
         assertTrue(statusRowForOff, "p1's timer moved 30 -> off, so it must show a status row, state was $p1")
         assertNull(p1.shared, "expected p1 to converge to OFF, but its shared timer was ${p1.shared}")
         assertNull(p1.governingTimer(), "expected p1 to have no governing timer, but it was ${p1.governingTimer()}")
 
-        // 05:49:49 — the at-least-once redelivery of the same 0x85(0). Adopting is a no-op; no second status row.
+        // Redelivery of the same 0x85(0) is a no-op; no second status row.
         assertFalse(p1.receiveAdvertisement(0), "a redelivered OFF must not print a second status row, state was $p1")
         assertNull(p1.shared, "expected p1 to still be OFF after the redelivery, but it was ${p1.shared}")
     }
@@ -154,7 +141,7 @@ class DisappearingTimerConvergenceScenarioTest {
     }
 
     /**
-     * FINDING 1 REGRESSION — a merely ADOPTED value must never go back on the wire.
+     * A merely adopted value must never go back on the wire.
      *
      * With the adopt unconditional, an echo of an adopted value is indistinguishable from a genuine change and destroys
      * the other side's OFF outright. That is not a receive-side bug to filter — it is why the piggyback re-assert had to
@@ -223,8 +210,7 @@ class DisappearingTimerConvergenceScenarioTest {
         assertEquals(
             unupdatedPeerTimer,
             b.shared,
-            "ACCEPTED RESIDUAL: an un-updated peer's re-assert re-injects its timer until that peer updates. If this " +
-                "assertion is what fails, the receive path grew an adopt gate again — re-read Finding 2 first.",
+            "an older peer's re-assert must be applied just like a genuine change",
         )
     }
 
@@ -244,8 +230,7 @@ class DisappearingTimerConvergenceScenarioTest {
 
     /**
      * From (30, 30) both sides turn OFF, interleaved with an un-updated peer's stale re-asserts. The TERMINAL state must
-     * be (null, null) whatever the interleaving — four orderings, including the exact flip-flop from the supplied logs (a
-     * stale re-assert of 30 arriving AFTER the local OFF).
+     * be (null, null) for all four orderings, including a stale re-assert of 30 arriving after the local OFF.
      *
      * Only the terminal state is asserted. A stale re-assert can transiently resurrect a timer (see
      * [unupdatedPeerReassertIsReInjected]); what must hold is that the last genuine change still wins.
@@ -274,7 +259,7 @@ class DisappearingTimerConvergenceScenarioTest {
             assertConvergedOff(a, b, "ordering 3 (B off, then A off)")
         }
 
-        // Ordering 4: the reported flip-flop — B off, then a stale in-flight duplicate of A's 30 lands, then A off.
+        // Ordering 4: B off, then a stale in-flight duplicate of A's 30 lands, then A off.
         pairAtThirtySeconds().let { (a, b) ->
             val staleReassert = a.duplicateAdvertisement()!!
             a.receiveAdvertisement(b.setTimerLocally(0))
@@ -315,14 +300,11 @@ class DisappearingTimerConvergenceScenarioTest {
     }
 
     /**
-     * REGRESSION TEST FOR DEFECT B — inbound and outbound freeze read the same conversation timer, so an incoming message
+     * Inbound and outbound freeze read the same conversation timer, so an incoming message
      * can never be frozen at a value the sender did not advertise.
      *
-     * Log proof of the old harm (peer2 = 8SHLADT0): the peer advertised OFF, yet peer2 started 30s countdowns on messages
-     * received in exactly those windows — `peer2/debug_log.txt:3187` (`12:57:57 timer=30s`) and `:4425`
-     * (`12:59:28 timer=30s`). The 30 was peer2's OWN local timer, stamped by `createLocalModel`, because the E1 receive
-     * freeze that should have applied the peer's value was guarded by `== null` and could never fire. Messages were
-     * hard-deleted against the sender's stated policy.
+     * Previously, `createLocalModel` could stamp a local 30 s timer despite the sender advertising OFF.
+     * The receive-side `== null` guard then prevented the sender's value from taking effect.
      */
     @Test
     fun inboundAndOutboundFreezeAgree() {

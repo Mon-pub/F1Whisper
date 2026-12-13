@@ -706,7 +706,7 @@
             android:clearTaskOnLaunch="true"
             android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|uiMode"
             android:theme="@style/Theme.Threema.Translucent"
-            android:windowSoftInputMode="stateAlwaysHidden" />
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity
             android:name=".location.LocationPickerActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|uiMode"

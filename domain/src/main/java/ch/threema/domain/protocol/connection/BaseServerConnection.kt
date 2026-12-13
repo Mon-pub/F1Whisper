@@ -350,10 +350,7 @@ internal abstract class BaseServerConnection(
      * working connection. Installing a handler would intercept the throwable before the thread
      * handler, leaving the process alive with the reconnect loop exited and nothing in this layer
      * retrying, so recovery would depend on the app layer's `ensureConnection` actually being
-     * reached. Trading a visible self curing crash for a possibly silent non-retrying messenger moves
-     * toward the exact failure this work exists to remove: the user's report was "the app looks fine
-     * and nothing arrives, and only force-closing fixes it". A crash is honest; a quiet dead
-     * connection is not.
+     * reached. Otherwise the app could appear healthy but receive nothing until the next process start.
      *
      * A `CancellationException` never reaches an exception handler anyway: for a job with no parent
      * it is normal completion, is reported nowhere, and never killed the process. That is the quiet

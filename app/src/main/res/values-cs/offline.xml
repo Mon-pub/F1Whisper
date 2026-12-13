@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Titulky offline</string>
+    <string name="offline_captions_off">Vypnuto</string>
+    <string name="offline_captions_auto">Automaticky rozpoznat jazyk</string>
+    <string name="offline_captions_detected">Automaticky (%1$s)</string>
+    <string name="offline_captions_loading">Vytváření titulků…</string>
+    <string name="offline_captions_failed">Titulky se nepodařilo vytvořit. Vyberte jazyk a zkuste to znovu.</string>
+
+    <string name="offline_languages">Jazyky offline</string>
+    <string name="offline_local">Zvuk i text zůstávají v tomto zařízení</string>
+    <string name="offline_storage">Nainstalováno: %1$s · Ve frontě: %2$s</string>
+    <string name="offline_speech">Rozpoznávání řeči</string>
+    <string name="offline_speech_tip">Balíčky pro rozpoznávání řeči se stáhnou automaticky při prvním použití. Pro použití offline si je můžete stáhnout i tady.</string>
+    <string name="offline_live_title">Zobrazovat text při nahrávání</string>
+    <string name="offline_live_summary">Odešlete nahrávku jako hlasovou zprávu nebo místo ní upravte a odešlete text.</string>
+    <string name="offline_metered">Stahovat jazykové balíčky jen v sítích bez datového limitu</string>
+    <string name="offline_pending">Ve frontě · %1$s</string>
+    <string name="offline_downloading">Stahování · %1$d%% · Klepnutím pozastavíte</string>
+    <string name="offline_available">Stáhnout · %1$s</string>
+    <string name="offline_installed">Staženo · %1$s · Klepnutím odstraníte</string>
+    <string name="offline_paused">Pozastaveno · Klepnutím obnovíte stahování</string>
+    <string name="offline_failed">Stažení se nezdařilo · Klepnutím to zkusíte znovu</string>
+    <string name="offline_remove">Odstranit z tohoto zařízení balíček „%1$s“?</string>
+    <string name="offline_detecting">Rozpoznávání jazyka…</string>
+    <string name="offline_fetching">Stahování: %1$s · %2$d%%</string>
+    <string name="offline_pack_failed">Balíček „%1$s“ se nepodařilo stáhnout. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="offline_need_wifi">Pokud chcete tento jazyk stáhnout, připojte se k síti bez datového limitu.</string>
+    <string name="offline_missing_language">Pro tento jazyk (%1$s) není rozpoznávání řeči k dispozici.</string>
+    <string name="offline_unidentified">Jazyk se nepodařilo rozpoznat. Vyberte ho ručně.</string>
+    <string name="offline_no_speech">Nebyla rozpoznána žádná řeč. Zkuste jazyk vybrat ručně.</string>
+
+    <string name="live_transcript_listening">Poslouchám… Živý přepis zůstává v tomto zařízení.</string>
+    <string name="live_transcript_unavailable">Živý přepis není k dispozici. Zvuk můžete nahrávat i nadále.</string>
+    <string name="voice_send_as_text">Odeslat jako text</string>
+    <string name="voice_send_audio">Odeslat zvuk</string>
+    <string name="voice_text_send_failed">Text se nepodařilo odeslat. Nahrávka je stále k dispozici.</string>
+
+
+    <string name="voice_transcribe">Přepsat</string>
+    <string name="voice_transcript_title">Přepis hlasové zprávy</string>
+    <string name="voice_transcript_collapse">Sbalit přepis</string>
+    <string name="voice_transcript_auto">Rozpoznat jazyk</string>
+    <string name="voice_transcript_detected">Rozpoznaný jazyk: %1$s</string>
+    <string name="voice_transcript_downloading">Stahování hlasové zprávy…</string>
+    <string name="voice_transcript_running">Přepisování v tomto zařízení…</string>
+    <string name="voice_transcript_failed">Tuto hlasovou zprávu se nepodařilo přepsat.</string>
+</resources>

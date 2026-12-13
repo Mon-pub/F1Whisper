@@ -13,20 +13,13 @@ package ch.threema.app.services
  * actually move?" — and gates only the status row, so a redelivered or re-asserted advertisement that lands on the value
  * already in force is applied silently instead of printing a row out of nowhere.
  *
- * **Why there is no adopt gate.** An earlier build gated the adopt on "does this differ from what the peer itself last
- * advertised?", to shield an updated client from an un-updated v6.4.3-37 peer's 5-minute re-assert. On device that gate
- * dropped real changes (`/tmp/lww/p1` `debug_log.txt:2579`): a peer's state changes **without advertising** whenever it
- * ADOPTS ours, so "equal to their last advertisement" stopped implying "no change on their side". p2 genuinely went
- * 30 → OFF, but its `0` coincided with the `0` it had advertised two minutes earlier and was ignored. Telling a stale
- * re-assert from a genuine change needs a logical clock, and the `0x85` body is a frozen 4-byte LE int. The residual —
- * an un-updated peer re-injecting its value until everyone updates — is the same one groups already accept, and is what
- * the server-side mandatory-update floor exists to close.
+ * **Why there is no adopt gate.** A peer can adopt our timer without advertising it. If it advertises OFF, adopts
+ * our 30 s timer, then turns it OFF again, comparing with its last advertisement would drop a genuine change.
+ * The four-byte `0x85` body has no logical clock to distinguish that change from an older client's periodic re-assert.
  *
  * This object has NO Android imports so the decision is directly JVM-testable
  * (see `DisappearingTimerConvergenceTest` / `DisappearingTimerConvergenceScenarioTest`), following the same pattern as
  * `DatabaseUpdateToVersion90135.planMigration` and `VoipCallLifecycleGate`.
- *
- * Design and rationale: `.claude/tasks/disappearing-timer-1to1-shared-lww.md`.
  */
 object DisappearingTimerConvergence {
 

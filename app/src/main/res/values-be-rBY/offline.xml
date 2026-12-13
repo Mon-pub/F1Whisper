@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Субцітры без інтэрнэту</string>
+    <string name="offline_captions_off">Выключана</string>
+    <string name="offline_captions_auto">Вызначаць мову аўтаматычна</string>
+    <string name="offline_captions_detected">Аўтаматычна (%1$s)</string>
+    <string name="offline_captions_loading">Стварэнне субцітраў…</string>
+    <string name="offline_captions_failed">Не ўдалося стварыць субцітры. Выберыце мову і паўтарыце спробу.</string>
+
+    <string name="offline_languages">Мовы для працы без інтэрнэту</string>
+    <string name="offline_local">Аўдыя і тэкст застаюцца на гэтай прыладзе</string>
+    <string name="offline_storage">Усталявана: %1$s · У чарзе: %2$s</string>
+    <string name="offline_speech">Распазнаванне маўлення</string>
+    <string name="offline_speech_tip">Пакеты для распазнавання маўлення спампоўваюцца аўтаматычна пры першым выкарыстанні. Для працы без інтэрнэту іх можна загадзя спампаваць тут.</string>
+    <string name="offline_live_title">Паказваць тэкст падчас запісу</string>
+    <string name="offline_live_summary">Адпраўце запіс як галасавое паведамленне або адрэдагуйце і адпраўце тэкст замест запісу.</string>
+    <string name="offline_metered">Спампоўваць моўныя пакеты толькі ў сетках з неабмежаваным трафікам</string>
+    <string name="offline_pending">У чарзе · %1$s</string>
+    <string name="offline_downloading">Спампоўванне · %1$d%% · Націсніце, каб прыпыніць</string>
+    <string name="offline_available">Спампаваць · %1$s</string>
+    <string name="offline_installed">Спампавана · %1$s · Націсніце, каб выдаліць</string>
+    <string name="offline_paused">Прыпынена · Націсніце, каб працягнуць</string>
+    <string name="offline_failed">Памылка спампоўвання · Націсніце, каб паўтарыць спробу</string>
+    <string name="offline_remove">Выдаліць пакет «%1$s» з гэтай прылады?</string>
+    <string name="offline_detecting">Вызначэнне мовы…</string>
+    <string name="offline_fetching">Спампоўванне пакета «%1$s» · %2$d%%</string>
+    <string name="offline_pack_failed">Не ўдалося спампаваць пакет «%1$s». Праверце падключэнне да інтэрнэту і паўтарыце спробу.</string>
+    <string name="offline_need_wifi">Каб спампаваць гэты моўны пакет, падключыцеся да сеткі з неабмежаваным трафікам.</string>
+    <string name="offline_missing_language">Распазнаванне маўлення недаступнае для гэтай мовы: %1$s.</string>
+    <string name="offline_unidentified">Не ўдалося вызначыць мову. Выберыце яе ўручную.</string>
+    <string name="offline_no_speech">Не ўдалося распазнаць маўленне. Паспрабуйце выбраць мову ўручную.</string>
+
+    <string name="live_transcript_listening">Слухаю… Тэкст застаецца на гэтай прыладзе.</string>
+    <string name="live_transcript_unavailable">Расшыфроўка падчас запісу недаступная. Вы па-ранейшаму можаце запісваць гук.</string>
+    <string name="voice_send_as_text">Адправіць як тэкст</string>
+    <string name="voice_send_audio">Адправіць аўдыя</string>
+    <string name="voice_text_send_failed">Не ўдалося адправіць тэкст. Ваш запіс па-ранейшаму даступны.</string>
+
+
+    <string name="voice_transcribe">Расшыфраваць</string>
+    <string name="voice_transcript_title">Расшыфроўка галасавога паведамлення</string>
+    <string name="voice_transcript_collapse">Згарнуць расшыфроўку</string>
+    <string name="voice_transcript_auto">Вызначыць мову</string>
+    <string name="voice_transcript_detected">Вызначаная мова: %1$s</string>
+    <string name="voice_transcript_downloading">Спампоўванне галасавога паведамлення…</string>
+    <string name="voice_transcript_running">Расшыфроўка на гэтай прыладзе…</string>
+    <string name="voice_transcript_failed">Не ўдалося расшыфраваць гэтае галасавое паведамленне.</string>
+</resources>

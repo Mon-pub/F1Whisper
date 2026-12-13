@@ -14,15 +14,14 @@ import kotlin.test.assertTrue
  * F1Whisper: state-machine tests for [DisappearingMessageService.freezeIncomingTimer] — the mutation half of the incoming
  * freeze, as opposed to [DisappearingFreezeDecisionTest] which covers the pure decision that feeds it.
  *
- * These pin the behaviours added after the security audit and the independent validation:
+ * These tests cover the following transitions:
  *
  *  - an OUTGOING model is never touched, whatever a caller passes;
  *  - when the countdown has ALREADY started, the deadline is RE-DERIVED from the sender's timer (or cleared outright when
  *    the sender said OFF) instead of being left inconsistent with it;
- *  - when the message is already READ but has NO countdown, the clock is STARTED here, anchored at `readAt`. That cell is
- *    the one validation caught: `markAsRead` runs at most once (`MessageUtil.canMarkAsRead` requires `!isRead`), so a
- *    message it passed over while the model still had no timer would otherwise carry a live timer that never begins and
- *    be kept forever — Finding 3's user-visible outcome by another route.
+ *  - when the message is already READ but has NO countdown, the clock is STARTED here, anchored at `readAt`.
+ *    `markAsRead` runs at most once (`MessageUtil.canMarkAsRead` requires `!isRead`), so a message it passed over
+ *    while the model still had no timer would otherwise never expire.
  *
  * All three raced cells are reachable because the new-message listener fires before the receive path reaches the freeze,
  * so a concurrent `markAsRead` can get to the row first — with `saveMedia`'s disk write in between for image messages.
@@ -32,8 +31,6 @@ import kotlin.test.assertTrue
  * the full-row semantics of `AbstractMessageModelFactory.buildContentValues` — needs a real database and a real service
  * graph, so it is instrumentation-level work and is not covered here. What is covered is that when a raced model DOES
  * reach this function, the resulting row is self-consistent and follows the sender's policy.
- *
- * Design: `.claude/tasks/disappearing-per-message-timer-metadata.md`.
  */
 class DisappearingFreezeModelStateTest {
 
@@ -163,7 +160,7 @@ class DisappearingFreezeModelStateTest {
 
     // ---- the orphaned path: markAsRead already ran and declined to start a countdown ----
     // This cell — isRead == true AND expireStartedAt == null — is how a 30s timer could be frozen onto a message whose
-    // clock never started, leaving it kept forever: the Finding 3 outcome by another route.
+    // clock never started, leaving it kept forever.
 
     @Test
     fun `an already-read message with no countdown gets its clock started from readAt`() {

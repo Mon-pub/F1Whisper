@@ -87,7 +87,7 @@ public class LifetimeServiceImpl implements LifetimeService {
             // parent: nothing crashes, nothing is reported anywhere, the process survives, the job's
             // finally releases `running`, and the connection is simply left DISCONNECTED. Critically
             // the domain's retry loop is precisely what was exited, so nothing down there will ever
-            // try again. It is silent by construction, and it is the route the reported incident took.
+            // try again.
             //
             // Once that happens the only restart triggers left are this call and a real
             // default-network change, and a device parked on one WiFi never gets the second one.

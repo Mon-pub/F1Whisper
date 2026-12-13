@@ -100,13 +100,13 @@ import ch.threema.app.utils.DialogUtil;
 import ch.threema.app.utils.FileUtil;
 import ch.threema.app.utils.GeoLocationUtil;
 import ch.threema.app.utils.IntentDataUtil;
-import ch.threema.app.utils.MessageUtil;
 import ch.threema.app.utils.MimeUtil;
 import ch.threema.app.utils.NameUtil;
 import ch.threema.app.utils.NavigationUtil;
 import ch.threema.app.utils.RuntimeUtil;
 import ch.threema.app.utils.ShortcutUtil;
 import ch.threema.app.utils.executor.BackgroundExecutor;
+import ch.threema.app.voicemessage.OggAudio;
 
 import static ch.threema.android.ToastKt.showToast;
 import static ch.threema.app.startup.AppStartupUtilKt.waitUntilReady;
@@ -196,15 +196,19 @@ public class RecipientListBaseActivity extends ThreemaToolbarActivity implements
                     mediaItem.setFilename(FileUtil.getFilenameFromUri(getContentResolver(), mediaItem));
                 }
 
-                if (ContentResolver.SCHEME_CONTENT.equalsIgnoreCase(mediaItem.getUri().getScheme())) {
+                final Uri source = mediaItem.getUri();
+                if (ContentResolver.SCHEME_CONTENT.equalsIgnoreCase(source.getScheme())) {
                     try {
                         File file = dependencies.getFileService().createTempFile("rcpt", null);
-                        copyFile(mediaItem.getUri(), file, getContentResolver());
+                        copyFile(source, file, getContentResolver());
                         mediaItem.setUri(Uri.fromFile(file));
                         mediaItem.setDeleteAfterUse(true);
+                        OggAudio.prepareShare(mediaItem, file, source.getAuthority());
                     } catch (IOException e) {
                         logger.error("Unable to copy to tmp dir", e);
                     }
+                } else if (ContentResolver.SCHEME_FILE.equalsIgnoreCase(source.getScheme()) && source.getPath() != null) {
+                    OggAudio.prepareShare(mediaItem, new File(source.getPath()), null);
                 }
             }
         }
@@ -804,7 +808,7 @@ public class RecipientListBaseActivity extends ThreemaToolbarActivity implements
 
         MediaItem mediaItem = new MediaItem(uri, mimeType, caption);
 
-        // never create a voice message out of a shared audio file - fix default
+        // MIME alone cannot distinguish a voice recording from a song. Inspect the local copy later.
         if (mediaItem.getType() == MediaItem.TYPE_VOICEMESSAGE) {
             mediaItem.setType(MediaItem.TYPE_FILE);
             mediaItem.setRenderingType(FileData.RENDERING_DEFAULT);
@@ -984,14 +988,7 @@ public class RecipientListBaseActivity extends ThreemaToolbarActivity implements
 
                     switch (messageModel.getType()) {
                         case FILE:
-                            int mediaType = MediaItem.TYPE_FILE;
-                            String mimeType = messageModel.getFileData().getMimeType();
-                            int renderingType = messageModel.getFileData().getRenderingType();
-
-                            if (messageModel.getFileData().getRenderingType() != FileData.RENDERING_DEFAULT) {
-                                mediaType = MimeUtil.getMediaTypeFromMimeType(mimeType, uri);
-                            }
-                            sendForwardedMedia(messageReceivers, uri, caption, mediaType, mimeType, renderingType, messageModel.getFileData().getFileName(), messageModel.getFileData().getDurationMs(), messageModel.getFileData());
+                            sendForwardedMedia(messageReceivers, uri, caption, messageModel.getFileData());
                             break;
                         case LOCATION:
                             sendLocationMessage(messageReceivers, messageModel.getLocationData());
@@ -1142,27 +1139,11 @@ public class RecipientListBaseActivity extends ThreemaToolbarActivity implements
                         }
                         final Uri fileUri = Uri.fromFile(decryptedFile);
 
-                        final String mimeType = MimeUtil.getMimeTypeFromMessageModel(originalMessageModel);
-                        final int mediaType = determineMediaType(mimeType, fileUri, originalMessageModel);
-
-                        final MediaItem mediaItem = new MediaItem(
+                        final MediaItem mediaItem = forwardedItem(
                             fileUri,
-                            mediaType,
-                            mimeType,
-                            originalMessageModel.getCaption()
+                            originalMessageModel.getCaption(),
+                            originalMessageModel.getFileData()
                         );
-                        // F1Whisper: this image/video is being forwarded (via the SendMedia
-                        // preview). Tag the MediaItem so the sent copy carries the "fwd" flag
-                        // and renders the "Forwarded" header. The flag survives parceling into
-                        // SendMediaActivity and the adapter, which reuses these MediaItem
-                        // objects when sending.
-                        mediaItem.setForwarded(true);
-                        copyLinkPreview(mediaItem, originalMessageModel.getFileData());
-
-                        final @Nullable String existingFilename = originalMessageModel.getFileData().getFileName();
-                        if (!isNullOrBlank(existingFilename)) {
-                            mediaItem.setFilename(existingFilename);
-                        }
 
                         if (originalMessageModel.getMessageContentsType() == MessageContentsType.IMAGE) {
                             if (originalMessageModel.getFileData().getRenderingType() == FileData.RENDERING_DEFAULT) {
@@ -1172,10 +1153,6 @@ public class RecipientListBaseActivity extends ThreemaToolbarActivity implements
                             if (originalMessageModel.getFileData().getRenderingType() == FileData.RENDERING_DEFAULT) {
                                 mediaItem.setVideoSize(PreferenceService.VIDEO_SIZE_SEND_AS_FILE);
                             }
-                        } else if (originalMessageModel.getMessageContentsType() == MessageContentsType.VOICE_MESSAGE) {
-                            mediaItem.setDurationMs(
-                                originalMessageModel.getFileData().getDurationMs()
-                            );
                         }
 
                         mappedMediaItems.add(mediaItem);
@@ -1199,14 +1176,6 @@ public class RecipientListBaseActivity extends ThreemaToolbarActivity implements
                 }
 
                 return null;
-            }
-
-            private int determineMediaType(String mimeType, Uri fileUri, AbstractMessageModel message) {
-                if (MessageUtil.hasFileWithDefaultRendering(message)) {
-                    return MediaItem.TYPE_FILE;
-                } else {
-                    return MimeUtil.getMediaTypeFromMimeType(mimeType, fileUri);
-                }
             }
 
             @Override
@@ -1580,32 +1549,39 @@ public class RecipientListBaseActivity extends ThreemaToolbarActivity implements
      * Message action frontends
      */
 
+    /** Both the media preview and mixed-message forwards must preserve voice rendering, even for non-AAC notes. */
+    @VisibleForTesting
+    static @NonNull MediaItem forwardedItem(Uri uri, @Nullable String caption, @NonNull FileDataModel original) {
+        boolean voice = MimeUtil.isVoiceMessage(original);
+        String mime = MimeUtil.normalizeAudioMimeType(original.getMimeType(), original.getFileName());
+        int type = MediaItem.TYPE_FILE;
+        if (voice) {
+            type = MediaItem.TYPE_VOICEMESSAGE;
+        } else if (original.getRenderingType() != FileData.RENDERING_DEFAULT) {
+            type = MimeUtil.getMediaTypeFromMimeType(mime, uri);
+        }
+        MediaItem item = new MediaItem(uri, type, mime, caption);
+        item.setForwarded(true);
+        item.setRenderingType(voice ? FileData.RENDERING_MEDIA : original.getRenderingType());
+        if (voice) {
+            item.setDurationMs(original.getDurationMs());
+        } else if (!isNullOrBlank(original.getFileName())) {
+            item.setFilename(original.getFileName());
+        }
+        copyLinkPreview(item, original);
+        return item;
+    }
+
     @AnyThread
-    private void sendForwardedMedia(final MessageReceiver[] messageReceivers, final Uri uri, final String caption, final int type, @Nullable final String mimeType, @FileData.RenderingType final int renderingType, final String filename, long durationMs, @Nullable final FileDataModel originalFileData) {
-        final MediaItem mediaItem = new MediaItem(uri, type);
-        // F1Whisper: this media is a forward of an existing message; tag it so the sent copy carries
-        // the "forwarded" metadata flag and renders a "Forwarded" header on both ends.
-        mediaItem.setForwarded(true);
-        copyLinkPreview(mediaItem, originalFileData);
-        if (mimeType != null) {
-            mediaItem.setMimeType(mimeType);
-        }
-        if (renderingType != -1) {
-            mediaItem.setRenderingType(renderingType);
-        }
-        mediaItem.setCaption(caption);
-        if (!isNullOrEmpty(filename)) {
-            mediaItem.setFilename(filename);
-        }
-        if (renderingType == FileData.RENDERING_MEDIA) {
-            if (type == MediaItem.TYPE_VIDEO) {
+    private void sendForwardedMedia(final MessageReceiver[] messageReceivers, final Uri uri, final String caption, @NonNull FileDataModel original) {
+        final MediaItem mediaItem = forwardedItem(uri, caption, original);
+        if (mediaItem.getRenderingType() == FileData.RENDERING_MEDIA) {
+            if (mediaItem.getType() == MediaItem.TYPE_VIDEO) {
                 // do not re-transcode forwarded videos
                 mediaItem.setVideoSize(PreferenceService.VIDEO_SIZE_ORIGINAL);
-            } else if (type == TYPE_IMAGE) {
+            } else if (mediaItem.getType() == TYPE_IMAGE) {
                 // do not scale forwarded images
                 mediaItem.setImageScale(PreferenceService.IMAGE_SCALE_ORIGINAL);
-            } else if (type == MediaItem.TYPE_VOICEMESSAGE) {
-                mediaItem.setDurationMs(durationMs);
             }
         }
         dependencies.getMessageService().sendMediaSingleThread(Collections.singletonList(mediaItem), Arrays.asList(messageReceivers));

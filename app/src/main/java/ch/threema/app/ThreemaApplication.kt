@@ -25,6 +25,7 @@ import ch.threema.app.logging.AppVersionLogger
 import ch.threema.app.logging.ExitReasonLogger
 import ch.threema.app.monitors.MonitorController
 import ch.threema.app.notifications.NotificationIDs
+import ch.threema.app.offline.OfflinePacks
 import ch.threema.app.restrictions.AppRestrictionService
 import ch.threema.app.services.ThreemaPushService
 import ch.threema.app.services.TrustedClock
@@ -117,6 +118,10 @@ class ThreemaApplication : Application() {
         setUpDayNightMode(this)
 
         initDependencyInjection(this)
+
+        coroutineScope.launch(dispatcherProvider.io) {
+            OfflinePacks.initializeInstalledPacks(applicationContext)
+        }
 
         // F1Whisper: register the server-time consumer so the pinned OnPrem API's `Date:` header
         // feeds TrustedClock (cross-device-comparable outgoing message timestamps).

@@ -39,8 +39,6 @@ package ch.threema.app.services
  * This object has NO Android imports so the decision is directly JVM-testable (see `DisappearingFreezeDecisionTest`),
  * following the same pattern as [DisappearingTimerConvergence], `DatabaseUpdateToVersion90135.planMigration` and
  * `VoipCallLifecycleGate`.
- *
- * Design and rationale: `.claude/tasks/disappearing-per-message-timer-metadata.md`.
  */
 object DisappearingFreezeDecision {
 

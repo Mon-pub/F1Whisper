@@ -67,9 +67,8 @@ object OutgoingSendBoundaryDecision {
      * **The defect.** The burn lived in `updateOutgoingMessageState`, the wrapper. F5-02/F5-06 correctly moved group
      * completion off premature queue dispatch and onto real CSP/reflection acceptance, and the corrected group path
      * calls the lower-level transition directly so it can persist state, server timestamp, forward-security mode and
-     * countdown as one write. Correct in itself, and it stepped straight past the wrapper-only side effect: in the
-     * supplied trace, group message 3474 was reflected, acknowledged by every recipient, and then played back by its
-     * own sender. The 1:1 control in the same log burned as intended.
+     * countdown as one write. Bypassing the wrapper allowed the sender to replay a group message
+     * even after every recipient had acknowledged it.
      *
      * **Why the state cannot answer this for a group.** [MessageState.FS_KEY_MISMATCH] deliberately does not satisfy
      * [OutgoingClockDecision.hasLeftTheDevice], and it cannot distinguish a send that reached some members from one

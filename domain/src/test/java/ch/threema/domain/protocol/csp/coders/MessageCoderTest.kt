@@ -220,7 +220,6 @@ class MessageCoderTest {
     }
 
     // F1Whisper: per-message disappearing timer carried in the encrypted metadata box.
-    // See .claude/tasks/disappearing-per-message-timer-metadata.md
 
     @Test
     fun testDisappearingTimerTravelsInTheMetadataBox() {

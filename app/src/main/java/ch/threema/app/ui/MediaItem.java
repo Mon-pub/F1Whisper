@@ -509,6 +509,14 @@ public class MediaItem implements Parcelable {
         this.renderingType = renderingType;
     }
 
+    /** Use the trim editor for both files and voice notes. A picker can infer voice from AAC alone. */
+    public void prepareAudioPreview() {
+        boolean voice = renderingType == FileData.RENDERING_MEDIA
+            && (type == TYPE_AUDIO_FILE || (type == TYPE_VOICEMESSAGE && forwarded));
+        type = TYPE_AUDIO_FILE;
+        renderingType = voice ? FileData.RENDERING_MEDIA : FileData.RENDERING_DEFAULT;
+    }
+
     public @PreferenceService.ImageScale int getImageScale() {
         return imageScale;
     }
@@ -711,8 +719,8 @@ public class MediaItem implements Parcelable {
         } else if (type == TYPE_IMAGE || type == TYPE_IMAGE_CAM) {
             return getImageScale() == PreferenceService.IMAGE_SCALE_SEND_AS_FILE;
         } else {
-            // F1Whisper: TYPE_AUDIO_FILE is always sent as a regular file (just trimmed beforehand).
-            return type == TYPE_FILE || type == TYPE_IMAGE_ANIMATED || type == TYPE_AUDIO_FILE;
+            return type == TYPE_FILE || type == TYPE_IMAGE_ANIMATED
+                || (type == TYPE_AUDIO_FILE && renderingType != FileData.RENDERING_MEDIA);
         }
     }
 

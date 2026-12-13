@@ -151,7 +151,7 @@ class AudioTrimEditView @JvmOverloads constructor(
         releasePlayer()
 
         iconView.setImageResource(IconUtil.getMimeIcon(mediaItem.mimeType))
-        filenameView.text = mediaItem.filename
+        filenameView.text = if (mediaItem.sendAsFile()) mediaItem.filename else context.getString(R.string.voice_message)
 
         // Seed the duration from the item if known; the precise value is read off the thread below.
         durationMs = mediaItem.durationMs

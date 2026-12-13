@@ -36,6 +36,8 @@
 
                 <include layout="@layout/conversation_list_item_audio" />
 
+                <include layout="@layout/conversation_voice_transcribe" />
+
                 <ch.threema.app.emojis.EmojiConversationTextView
                     android:id="@+id/text_view"
                     style="@style/Threema.Bubble.Text.Body"

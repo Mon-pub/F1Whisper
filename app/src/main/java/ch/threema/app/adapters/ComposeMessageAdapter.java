@@ -55,6 +55,7 @@ import ch.threema.app.cache.ThumbnailCache;
 import ch.threema.app.emojireactions.EmojiReactionGroup;
 import ch.threema.app.emojis.EmojiMarkupUtil;
 import ch.threema.app.messagereceiver.MessageReceiver;
+import ch.threema.app.offline.VoiceTranscript;
 import ch.threema.app.preference.service.PreferenceService;
 import ch.threema.app.services.ContactService;
 import ch.threema.app.services.DisappearingMessageService;
@@ -109,6 +110,7 @@ public class ComposeMessageAdapter extends ArrayAdapter<AbstractMessageModel> im
     private final MessageService messageService;
     private final UserService userService;
     private final FileService fileService;
+    private final VoiceTranscript voiceTranscript;
     private final SparseIntArray resultMap = new SparseIntArray();
     private int resultMapIndex;
     @NonNull
@@ -253,6 +255,8 @@ public class ComposeMessageAdapter extends ArrayAdapter<AbstractMessageModel> im
         this.messageService = messageService;
         this.userService = userService;
         this.fileService = fileService;
+        this.voiceTranscript = new VoiceTranscript(messageReceiver, messageService, fileService,
+            action -> downloadAlertDialogListener.prepareFileDownload(preferenceService, action));
         this.voipStatusDataChatListener = voipStatusDataChatListener;
         this.chatAdapterDecoratorListener = chatAdapterDecoratorListener;
         this.linkifyListener = linkifyListener;
@@ -418,7 +422,7 @@ public class ComposeMessageAdapter extends ArrayAdapter<AbstractMessageModel> im
                     case FILE:
                         String mimeType = m.getFileData().getMimeType();
                         int renderingType = m.getFileData().getRenderingType();
-                        if (MimeUtil.isAudioFile(mimeType) && renderingType == FileData.RENDERING_MEDIA) {
+                        if (MimeUtil.isVoiceMessage(m.getFileData())) {
                             return o ? TYPE_AUDIO_SEND : TYPE_AUDIO_RECV;
                         } else if (renderingType == FileData.RENDERING_MEDIA || renderingType == FileData.RENDERING_STICKER) {
                             if (MimeUtil.isSupportedImageFile(mimeType)) {
@@ -676,6 +680,11 @@ public class ComposeMessageAdapter extends ArrayAdapter<AbstractMessageModel> im
             decorator.setFilter(convListFilter.getFilterString());
         }
         decorator.decorate(holder, getContext(), position);
+        if (itemType == TYPE_AUDIO_SEND || itemType == TYPE_AUDIO_RECV ||
+            itemType == TYPE_FILE_SEND || itemType == TYPE_FILE_RECV) {
+            // Only the adapter assigns row identity. Playback callbacks can reconfigure a decorator.
+            voiceTranscript.bind(holder, messageModel);
+        }
         holder.itemType = itemType;
 
         return itemView;
@@ -694,8 +703,7 @@ public class ComposeMessageAdapter extends ArrayAdapter<AbstractMessageModel> im
                     (messageModel.getFileData().getRenderingType() == FileData.RENDERING_MEDIA ||
                         messageModel.getFileData().getRenderingType() == FileData.RENDERING_STICKER)) {
                     return new VideoChatAdapterDecorator(messageModel, chatAdapterDecoratorListener, linkifyListener, messagePlayerFactory, decoratorHelper);
-                } else if (MimeUtil.isAudioFile(messageModel.getFileData().getMimeType()) &&
-                    messageModel.getFileData().getRenderingType() == FileData.RENDERING_MEDIA) {
+                } else if (MimeUtil.isVoiceMessage(messageModel.getFileData())) {
                     return new AudioChatAdapterDecorator(messageModel, chatAdapterDecoratorListener, linkifyListener, messagePlayerFactory, userInteractionListener, decoratorHelper);
                 } else if (MimeUtil.isAnimatedImageFormat(messageModel.getFileData().getMimeType()) &&
                     (messageModel.getFileData().getRenderingType() == FileData.RENDERING_MEDIA ||
@@ -971,7 +979,8 @@ public class ComposeMessageAdapter extends ArrayAdapter<AbstractMessageModel> im
                         } else if (messageModel.getType() == MessageType.FILE) {
                             String searchString = "";
 
-                            if (messageModel.getFileData().getRenderingType() == RENDERING_DEFAULT && !isNullOrEmpty(messageModel.getFileData().getFileName())) {
+                            if (messageModel.getFileData().getRenderingType() == RENDERING_DEFAULT &&
+                                !MimeUtil.isVoiceMessage(messageModel.getFileData()) && !isNullOrEmpty(messageModel.getFileData().getFileName())) {
                                 // do not index filename for RENDERING_MEDIA or RENDERING_STICKER as it's not visible in the UI
                                 searchString += messageModel.getFileData().getFileName();
                             }

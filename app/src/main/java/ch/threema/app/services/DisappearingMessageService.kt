@@ -151,7 +151,7 @@ class DisappearingMessageService private constructor() {
          *
          * Both are required. A recipient whose own timer reads 30 s must still keep a message the
          * sender sent with the timer OFF, and a recipient whose own timer reads OFF must still expire a
-         * message the sender sent at 30 s — that second case is the reported bug this wave exists to fix.
+         * message the sender sent at 30 s.
          *
          * It also owns the countdown stamps, because the freeze and the clock cannot be decided apart:
          * [markAsRead] may already have run and, seeing no timer, declined to start a countdown it can
@@ -198,8 +198,7 @@ class DisappearingMessageService private constructor() {
                 // and the local conversation timer was off. It can never run again — `MessageUtil.canMarkAsRead`
                 // requires `!isRead` — and `enforceIfExpired` short-circuits on a null `expireStartedAt`. So
                 // unless the clock is started right here, the sender's timer never begins and the message is
-                // kept FOREVER: the Finding 3 outcome reached by a different route, and on device
-                // indistinguishable from the original bug.
+                // kept forever.
                 //
                 // The clock starts at the moment the message was actually read, not now. Using now would hand
                 // the recipient a longer window than the sender allowed, by exactly the receive-path delay —

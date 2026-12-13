@@ -45,7 +45,7 @@ message MessageMetadata {
   optional string nickname = 2;
 
   // F1Whisper: the sender's disappearing-messages timer, in seconds, for THIS
-  // message. See `.claude/tasks/disappearing-per-message-timer-metadata.md`.
+  // message.
   //
   // The receiver freezes the message's expiry at this value instead of
   // re-deriving it from its own copy of the conversation setting, so a

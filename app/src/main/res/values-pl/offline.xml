@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Napisy offline</string>
+    <string name="offline_captions_off">Wyłączone</string>
+    <string name="offline_captions_auto">Wykryj język automatycznie</string>
+    <string name="offline_captions_detected">Automatycznie (%1$s)</string>
+    <string name="offline_captions_loading">Tworzenie napisów…</string>
+    <string name="offline_captions_failed">Nie udało się utworzyć napisów. Wybierz język i spróbuj ponownie.</string>
+
+    <string name="offline_languages">Języki offline</string>
+    <string name="offline_local">Dźwięk i tekst pozostają na tym urządzeniu</string>
+    <string name="offline_storage">Zainstalowano: %1$s · W kolejce: %2$s</string>
+    <string name="offline_speech">Rozpoznawanie mowy</string>
+    <string name="offline_speech_tip">Pakiety do rozpoznawania mowy są pobierane automatycznie przy pierwszym użyciu. Możesz też pobrać je tutaj, aby korzystać z nich offline.</string>
+    <string name="offline_live_title">Pokazuj tekst podczas nagrywania</string>
+    <string name="offline_live_summary">Wyślij nagranie jako wiadomość głosową lub zamiast niego edytuj i wyślij tekst.</string>
+    <string name="offline_metered">Pobieraj pakiety językowe tylko w sieciach bez limitu danych</string>
+    <string name="offline_pending">W kolejce · %1$s</string>
+    <string name="offline_downloading">Pobieranie · %1$d%% · Dotknij, aby wstrzymać</string>
+    <string name="offline_available">Pobierz · %1$s</string>
+    <string name="offline_installed">Pobrano · %1$s · Dotknij, aby usunąć</string>
+    <string name="offline_paused">Wstrzymano · Dotknij, aby wznowić</string>
+    <string name="offline_failed">Pobieranie nie powiodło się · Dotknij, aby ponowić</string>
+    <string name="offline_remove">Usunąć pakiet „%1$s” z tego urządzenia?</string>
+    <string name="offline_detecting">Wykrywanie języka…</string>
+    <string name="offline_fetching">Pobieranie: %1$s · %2$d%%</string>
+    <string name="offline_pack_failed">Nie udało się pobrać pakietu „%1$s”. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="offline_need_wifi">Aby pobrać ten język, połącz się z siecią bez limitu danych.</string>
+    <string name="offline_missing_language">Rozpoznawanie mowy jest niedostępne dla tego języka (%1$s).</string>
+    <string name="offline_unidentified">Nie udało się rozpoznać języka. Wybierz go ręcznie.</string>
+    <string name="offline_no_speech">Nie rozpoznano mowy. Spróbuj wybrać język ręcznie.</string>
+
+    <string name="live_transcript_listening">Słucham… Transkrypcja na żywo pozostaje na tym urządzeniu.</string>
+    <string name="live_transcript_unavailable">Transkrypcja na żywo jest niedostępna. Nadal możesz nagrywać dźwięk.</string>
+    <string name="voice_send_as_text">Wyślij jako tekst</string>
+    <string name="voice_send_audio">Wyślij nagranie</string>
+    <string name="voice_text_send_failed">Nie udało się wysłać tekstu. Nagranie jest nadal dostępne.</string>
+
+
+    <string name="voice_transcribe">Utwórz transkrypcję</string>
+    <string name="voice_transcript_title">Transkrypcja wiadomości głosowej</string>
+    <string name="voice_transcript_collapse">Zwiń transkrypcję</string>
+    <string name="voice_transcript_auto">Wykryj język</string>
+    <string name="voice_transcript_detected">Wykryty język: %1$s</string>
+    <string name="voice_transcript_downloading">Pobieranie wiadomości głosowej…</string>
+    <string name="voice_transcript_running">Tworzenie transkrypcji na tym urządzeniu…</string>
+    <string name="voice_transcript_failed">Nie udało się utworzyć transkrypcji tej wiadomości głosowej.</string>
+</resources>

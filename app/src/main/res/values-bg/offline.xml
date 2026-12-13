@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Офлайн субтитри</string>
+    <string name="offline_captions_off">Изключени</string>
+    <string name="offline_captions_auto">Автоматично разпознаване на езика</string>
+    <string name="offline_captions_detected">Автоматично (%1$s)</string>
+    <string name="offline_captions_loading">Създаване на субтитри…</string>
+    <string name="offline_captions_failed">Субтитрите не можаха да бъдат създадени. Изберете език и опитайте отново.</string>
+
+    <string name="offline_languages">Езици за офлайн ползване</string>
+    <string name="offline_local">Аудиото и текстът остават на това устройство</string>
+    <string name="offline_storage">Инсталирани: %1$s · На опашката: %2$s</string>
+    <string name="offline_speech">Разпознаване на реч</string>
+    <string name="offline_speech_tip">Пакетите за разпознаване на реч се изтеглят автоматично при първата употреба. Можете да ги изтеглите предварително оттук, за да ги използвате офлайн.</string>
+    <string name="offline_live_title">Показване на текст по време на запис</string>
+    <string name="offline_live_summary">Изпратете записа като гласово съобщение или редактирайте и изпратете текста вместо него.</string>
+    <string name="offline_metered">Изтегляне на езикови пакети само през мрежи без ограничение на трафика</string>
+    <string name="offline_pending">На опашката · %1$s</string>
+    <string name="offline_downloading">Изтегляне · %1$d%% · Докоснете за пауза</string>
+    <string name="offline_available">Изтеглете · %1$s</string>
+    <string name="offline_installed">Изтеглено · %1$s · Докоснете за премахване</string>
+    <string name="offline_paused">На пауза · Докоснете за продължаване</string>
+    <string name="offline_failed">Неуспешно изтегляне · Докоснете за нов опит</string>
+    <string name="offline_remove">Да се премахне ли пакетът „%1$s“ от това устройство?</string>
+    <string name="offline_detecting">Разпознаване на езика…</string>
+    <string name="offline_fetching">Изтегляне на пакет „%1$s“ · %2$d%%</string>
+    <string name="offline_pack_failed">Неуспешно изтегляне на пакет „%1$s“. Проверете връзката си с интернет и опитайте отново.</string>
+    <string name="offline_need_wifi">За да изтеглите този езиков пакет, свържете се с мрежа без ограничение на трафика.</string>
+    <string name="offline_missing_language">Разпознаването на реч не е налично за този език: %1$s.</string>
+    <string name="offline_unidentified">Езикът не беше разпознат. Изберете го ръчно.</string>
+    <string name="offline_no_speech">Не е разпозната реч. Опитайте да изберете езика ръчно.</string>
+
+    <string name="live_transcript_listening">Слушам… Текстът остава на това устройство.</string>
+    <string name="live_transcript_unavailable">Текстът не може да се показва по време на запис. Все още можете да записвате звук.</string>
+    <string name="voice_send_as_text">Изпратете като текст</string>
+    <string name="voice_send_audio">Изпратете аудио</string>
+    <string name="voice_text_send_failed">Текстът не можа да бъде изпратен. Записът ви все още е наличен.</string>
+
+
+    <string name="voice_transcribe">Преобразувайте в текст</string>
+    <string name="voice_transcript_title">Текст на гласовото съобщение</string>
+    <string name="voice_transcript_collapse">Свийте текста</string>
+    <string name="voice_transcript_auto">Разпознаване на езика</string>
+    <string name="voice_transcript_detected">Разпознат език: %1$s</string>
+    <string name="voice_transcript_downloading">Изтегляне на гласовото съобщение…</string>
+    <string name="voice_transcript_running">Преобразуване в текст на това устройство…</string>
+    <string name="voice_transcript_failed">Това гласово съобщение не можа да бъде преобразувано в текст.</string>
+</resources>

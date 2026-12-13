@@ -41,6 +41,7 @@ import java.lang.ref.WeakReference;
 
 import ch.threema.app.R;
 import ch.threema.app.activities.MediaViewerActivity;
+import ch.threema.app.offline.VideoCaptions;
 import ch.threema.app.ui.InsetSides;
 import ch.threema.app.ui.SpacingValues;
 import ch.threema.app.ui.ViewExtensionsKt;
@@ -59,6 +60,7 @@ public class VideoViewFragment extends MediaViewFragment implements Player.Liste
     private WeakReference<PlayerView> videoViewRef;
     private WeakReference<GestureFrameLayout> gestureFrameLayoutRef;
     private ExoPlayer videoPlayer;
+    private @Nullable VideoCaptions captions;
     private boolean isImmediatePlay, isPreparing;
 
     // F1Whisper: picture-in-picture surface-scaling state.
@@ -168,9 +170,13 @@ public class VideoViewFragment extends MediaViewFragment implements Player.Liste
         gestureFrameLayoutRef.get().getController().getSettings().setMaxZoom(2.5f);
         gestureFrameLayoutRef.get().getController().addOnStateChangeListener(onGestureStateChangeListener);
 
-        this.videoViewRef.get().setControllerVisibilityListener((PlayerView.ControllerVisibilityListener) visibility ->
-            VideoViewFragment.this.showUi(visibility == View.VISIBLE)
-        );
+        this.videoViewRef.get().setControllerVisibilityListener((PlayerView.ControllerVisibilityListener) visibility -> {
+            boolean visible = visibility == View.VISIBLE;
+            VideoViewFragment.this.showUi(visible);
+            if (captions != null) {
+                captions.setViewport(visible, isHostInPictureInPicture());
+            }
+        });
         this.videoViewRef.get().setVisibility(View.GONE);
         this.videoViewRef.get().setPlayer(this.videoPlayer);
         this.videoViewRef.get().setControllerHideOnTouch(true);
@@ -209,6 +215,11 @@ public class VideoViewFragment extends MediaViewFragment implements Player.Liste
         logger.debug("handleDecryptedFile");
 
         if (this.isAdded()) {
+            if (videoPlayer != null && captions == null) {
+                captions = new VideoCaptions(getViewLifecycleOwner(), requireView(), videoPlayer, file);
+                captions.setViewport(videoViewRef.get().isControllerFullyVisible(), isHostInPictureInPicture());
+                updateCaptionVisibility();
+            }
             if (this.videoPlayer != null && this.videoPlayer.getPlaybackState() == Player.STATE_READY) {
                 // navigated back to fragment
                 playVideo(this.isImmediatePlay);
@@ -267,6 +278,7 @@ public class VideoViewFragment extends MediaViewFragment implements Player.Liste
     public void onDestroyView() {
         logger.debug("onDestroyView");
 
+        releaseCaptions();
         if (this.videoPlayer != null) {
             this.videoPlayer.release();
             this.videoPlayer = null;
@@ -283,6 +295,31 @@ public class VideoViewFragment extends MediaViewFragment implements Player.Liste
         this.isInPipScaling = false;
 
         super.onDestroyView();
+    }
+
+    private void releaseCaptions() {
+        if (captions != null) {
+            captions.release();
+            captions = null;
+        }
+    }
+
+    @Override
+    public void setIsCurrentlyInFocus(boolean inFocus) {
+        super.setIsCurrentlyInFocus(inFocus);
+        updateCaptionVisibility();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateCaptionVisibility();
+    }
+
+    private void updateCaptionVisibility() {
+        if (captions != null) {
+            captions.setActive(isCurrentlyInFocus && (isResumed() || isHostInPictureInPicture()));
+        }
     }
 
     @Override
@@ -331,6 +368,9 @@ public class VideoViewFragment extends MediaViewFragment implements Player.Liste
         }
 
         // stop player if fragment comes out of view
+        if (!isVisibleToUser && captions != null) {
+            captions.setActive(false);
+        }
         if (!isVisibleToUser && this.videoPlayer != null && (this.videoPlayer.isLoading() || this.videoPlayer.isPlaying())) {
             this.videoPlayer.setPlayWhenReady(false);
             this.videoPlayer.pause();
@@ -347,8 +387,8 @@ public class VideoViewFragment extends MediaViewFragment implements Player.Liste
     }
 
     /**
-     * F1Whisper: hides the on-surface playback controls in PiP so ONLY the raw video surface shows in
-     * the floating window, and restores them on exit. Does NOT touch playback — the player keeps
+     * F1Whisper: hides the on-surface playback controls in PiP, keeping enabled subtitles visible
+     * in the floating window, and restores controls on exit. Does NOT touch playback — the player keeps
      * rendering. Gesture (pinch-zoom) suppression is handled by the PiP scaling lifecycle in
      * {@link #onEnterPip()} / {@link #onExitPip()}, not here.
      */
@@ -360,6 +400,10 @@ public class VideoViewFragment extends MediaViewFragment implements Player.Liste
             } else {
                 playerView.hideController();
                 playerView.setUseController(false);
+            }
+            if (captions != null) {
+                captions.setViewport(playerView.isControllerFullyVisible(), !visible);
+                updateCaptionVisibility();
             }
         }
     }
@@ -526,6 +570,7 @@ public class VideoViewFragment extends MediaViewFragment implements Player.Liste
      * a PiP dismissal that leaves the player running.
      */
     public void stopAndReleasePlayer() {
+        releaseCaptions();
         if (this.videoPlayer != null) {
             logger.debug("stopAndReleasePlayer");
             this.videoPlayer.setPlayWhenReady(false);

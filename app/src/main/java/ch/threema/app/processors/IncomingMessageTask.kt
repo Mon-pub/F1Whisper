@@ -568,10 +568,8 @@ class IncomingMessageTask(
      *
      * Until now nothing cleared a sender's typing state except another typing message: the only callers of
      * `TypingIndicatorManager.setIsTyping` and `GroupServiceImpl.setMemberTyping` were the two incoming typing indicator
-     * tasks. That made the explicit "stopped typing" message load-bearing, and it is the more expensive half of a
-     * typing burst - typing indicators were 54% of all outbound end-to-end sends in 13 days of device logs, and 54% of
-     * everything wrapped in Forward Security. Deriving the stop from the message that caused it is free on the wire,
-     * and strictly faster: it lands with the message rather than as a separate send behind it.
+     * tasks. Deriving the stop from the message that caused it saves a separate send and clears the indicator
+     * as soon as the message arrives.
      *
      * The rule is scoped to messages the composer produces, which is exactly the set that asks for a push
      * (`MessageFlags.flagSendPush`): text, media, location, polls, edits, deletes and reactions. Delivery receipts,

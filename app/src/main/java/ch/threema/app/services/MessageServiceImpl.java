@@ -6105,9 +6105,11 @@ public class MessageServiceImpl implements MessageService {
                 renderingType = FileData.RENDERING_DEFAULT;
                 break;
             case TYPE_AUDIO_FILE:
-                // F1Whisper: attached audio is sent as a regular file (keeps its real filename); the
-                // trim window, if any, has already been baked into the file by trimAudio().
-                renderingType = FileData.RENDERING_DEFAULT;
+                // Voice notes use the same fail-safe crop path as audio files in the preview.
+                // Keep their media rendering and never expose the source or temporary name.
+                if (renderingType == FileData.RENDERING_MEDIA) {
+                    filename = FileUtil.getDefaultFilename(mimeType);
+                }
                 break;
             case TYPE_VIDEO:
                 if (renderingType == FileData.RENDERING_MEDIA) {

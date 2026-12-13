@@ -19,8 +19,6 @@ import kotlin.test.assertTrue
  * [naiveInPlaceTraversalThrowsConcurrentModification] pins that trap down. It is written out **inline** — it must not
  * call production code, or "fixing" production would silently stop it reproducing and it would become a test that
  * cannot fail. It is the control; every other case is the treatment.
- *
- * Design: `.claude/tasks/conversation-cache-reentrancy-crash.md`.
  */
 class ExpirySweepTest {
     /**

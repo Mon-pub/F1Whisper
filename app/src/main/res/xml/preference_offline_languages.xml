@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+    <Preference
+        app:key="offline_storage"
+        app:selectable="false"
+        app:title="@string/offline_local" />
+    <CheckBoxPreference
+        app:defaultValue="true"
+        app:key="offline_live_enabled"
+        app:summary="@string/offline_live_summary"
+        app:title="@string/offline_live_title"
+        app:widgetLayout="@layout/preference_switch_layout" />
+    <CheckBoxPreference
+        app:defaultValue="false"
+        app:key="offline_unmetered_only"
+        app:title="@string/offline_metered"
+        app:widgetLayout="@layout/preference_switch_layout" />
+    <PreferenceCategory
+        app:key="offline_speech"
+        app:title="@string/offline_speech">
+        <Preference
+            app:selectable="false"
+            app:summary="@string/offline_speech_tip" />
+    </PreferenceCategory>
+</PreferenceScreen>

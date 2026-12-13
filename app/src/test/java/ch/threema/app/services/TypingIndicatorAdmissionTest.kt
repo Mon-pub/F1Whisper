@@ -7,9 +7,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * F1Whisper: typing indicators were 54% of all outbound end-to-end messages in 13 days of device logs - 4603 of 8524 -
- * and 54% of everything wrapped in Forward Security, each one burning a ratchet counter. The group indicator is the
- * expensive half: 242 typing events became 2516 wire messages, a measured fan-out of 10.4.
+ * F1Whisper: rate limiting is especially important for group indicators, which fan out to all recipients.
  *
  * What is asserted here is the admission decision itself, on a fake clock and a fake scheduler, because the property
  * that matters is not "fewer messages" but "fewer messages AND never a gap the receiver's 15 s lease outlives".

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Offline-Untertitel</string>
+    <string name="offline_captions_off">Aus</string>
+    <string name="offline_captions_auto">Sprache automatisch erkennen</string>
+    <string name="offline_captions_detected">Automatisch (%1$s)</string>
+    <string name="offline_captions_loading">Untertitel werden erstellt…</string>
+    <string name="offline_captions_failed">Untertitel konnten nicht erstellt werden. Wählen Sie eine Sprache und versuchen Sie es erneut.</string>
+
+    <string name="offline_languages">Offline-Sprachen</string>
+    <string name="offline_local">Audio und Text bleiben auf diesem Gerät</string>
+    <string name="offline_storage">Installiert: %1$s · In der Warteschlange: %2$s</string>
+    <string name="offline_speech">Spracherkennung</string>
+    <string name="offline_speech_tip">Sprachpakete werden bei der ersten Verwendung automatisch heruntergeladen. Sie können sie auch hier für die Offline-Nutzung herunterladen.</string>
+    <string name="offline_live_title">Text während der Aufnahme anzeigen</string>
+    <string name="offline_live_summary">Senden Sie die Aufnahme als Sprachnachricht oder bearbeiten und senden Sie stattdessen den Text.</string>
+    <string name="offline_metered">Sprachpakete nur über nicht getaktete Netzwerke herunterladen</string>
+    <string name="offline_pending">In der Warteschlange · %1$s</string>
+    <string name="offline_downloading">Wird heruntergeladen · %1$d%% · Zum Pausieren tippen</string>
+    <string name="offline_available">Herunterladen · %1$s</string>
+    <string name="offline_installed">Heruntergeladen · %1$s · Zum Entfernen tippen</string>
+    <string name="offline_paused">Pausiert · Zum Fortsetzen tippen</string>
+    <string name="offline_failed">Download fehlgeschlagen · Zum Wiederholen tippen</string>
+    <string name="offline_remove">%1$s von diesem Gerät entfernen?</string>
+    <string name="offline_detecting">Sprache wird erkannt…</string>
+    <string name="offline_fetching">%1$s wird heruntergeladen · %2$d%%</string>
+    <string name="offline_pack_failed">%1$s konnte nicht heruntergeladen werden. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.</string>
+    <string name="offline_need_wifi">Verbinden Sie sich mit einem nicht getakteten Netzwerk, um diese Sprache herunterzuladen.</string>
+    <string name="offline_missing_language">Für %1$s ist keine Spracherkennung verfügbar.</string>
+    <string name="offline_unidentified">Die Sprache konnte nicht erkannt werden. Wählen Sie sie manuell aus.</string>
+    <string name="offline_no_speech">Keine Sprache erkannt. Versuchen Sie, die Sprache manuell auszuwählen.</string>
+
+    <string name="live_transcript_listening">Höre zu… Der eingeblendete Text bleibt auf diesem Gerät.</string>
+    <string name="live_transcript_unavailable">Die Live-Transkription ist nicht verfügbar. Sie können weiterhin Audio aufnehmen.</string>
+    <string name="voice_send_as_text">Als Text senden</string>
+    <string name="voice_send_audio">Audio senden</string>
+    <string name="voice_text_send_failed">Der Text konnte nicht gesendet werden. Ihre Aufnahme ist weiterhin verfügbar.</string>
+
+
+    <string name="voice_transcribe">Transkribieren</string>
+    <string name="voice_transcript_title">Transkript der Sprachnachricht</string>
+    <string name="voice_transcript_collapse">Transkript einklappen</string>
+    <string name="voice_transcript_auto">Sprache erkennen</string>
+    <string name="voice_transcript_detected">Erkannt: %1$s</string>
+    <string name="voice_transcript_downloading">Sprachnachricht wird heruntergeladen…</string>
+    <string name="voice_transcript_running">Sprachnachricht wird auf diesem Gerät transkribiert…</string>
+    <string name="voice_transcript_failed">Diese Sprachnachricht konnte nicht transkribiert werden.</string>
+</resources>

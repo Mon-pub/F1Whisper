@@ -16,7 +16,6 @@ import ch.threema.common.toHMMSS
 import ch.threema.data.IdentityProvider
 import ch.threema.data.datatypes.ContactNameFormat
 import ch.threema.data.repositories.ContactModelRepository
-import ch.threema.domain.protocol.csp.messages.file.FileData
 import ch.threema.domain.protocol.csp.messages.voip.VoipCallAnswerData
 import ch.threema.storage.models.MessageType
 import ch.threema.storage.models.data.media.FileDataModel
@@ -126,7 +125,7 @@ class MessageViewElementFactory(
                 placeholder = appContext.getString(R.string.file_placeholder),
             )
         }
-        val mimeType = fileDataModel.getMimeType()
+        val mimeType = MimeUtil.normalizeAudioMimeType(fileDataModel.getMimeType(), fileDataModel.fileName)
         return when {
             MimeUtil.isImageFile(mimeType) -> {
                 MessageViewElement(
@@ -143,7 +142,7 @@ class MessageViewElementFactory(
                 )
             }
             MimeUtil.isAudioFile(mimeType) -> {
-                if (fileDataModel.renderingType == FileData.RENDERING_MEDIA) {
+                if (MimeUtil.isVoiceMessage(fileDataModel)) {
                     val placeholder = appContext.getString(R.string.voice_message)
                     val formattedDuration = fileDataModel.getDurationSeconds()
                         .takeIf { it > 0L }

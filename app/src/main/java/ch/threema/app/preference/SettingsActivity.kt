@@ -51,6 +51,7 @@ class SettingsActivity : ThreemaToolbarActivity(), PreferenceFragmentCompat.OnPr
         if (savedInstanceState == null) {
             when (intent.getSerializableExtraCompat<InitialScreen>(EXTRA_INITIAL_SCREEN)) {
                 InitialScreen.MEDIA -> showSpecificSettings(SettingsMediaFragment())
+                InitialScreen.OFFLINE_LANGUAGES -> showSpecificSettings(SettingsOfflineLanguagesFragment())
                 InitialScreen.NOTIFICATIONS -> showSpecificSettings(SettingsNotificationsFragment())
                 InitialScreen.SECURITY -> showSpecificSettings(SettingsSecurityFragment())
                 null -> showDefaultSettings()
@@ -170,6 +171,7 @@ class SettingsActivity : ThreemaToolbarActivity(), PreferenceFragmentCompat.OnPr
 
     enum class InitialScreen {
         MEDIA,
+        OFFLINE_LANGUAGES,
         NOTIFICATIONS,
         SECURITY,
     }

@@ -31,6 +31,23 @@
 
     </com.alexvasilkov.gestures.views.GestureFrameLayout>
 
+    <!-- Outside the gesture transform so zooming or panning cannot crop the subtitles. -->
+    <TextView
+        android:id="@+id/offline_captions_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:background="#CC000000"
+        android:gravity="center"
+        android:paddingStart="8dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="3dp"
+        android:textColor="@android:color/white"
+        android:textDirection="firstStrong"
+        android:textSize="18sp"
+        android:visibility="gone" />
+
     <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/progress_bar"
         android:layout_width="48dp"

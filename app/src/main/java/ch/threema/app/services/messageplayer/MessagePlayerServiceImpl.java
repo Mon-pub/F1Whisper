@@ -80,8 +80,7 @@ public class MessagePlayerServiceImpl implements MessagePlayerService {
 
             if (o == null) {
                 if (messageModel.getType() == MessageType.FILE) {
-                    if (MimeUtil.isAudioFile(messageModel.getFileData().getMimeType())
-                        && messageModel.getFileData().getRenderingType() == FileData.RENDERING_MEDIA) {
+                    if (MimeUtil.isVoiceMessage(messageModel.getFileData())) {
                         o = new AudioMessagePlayer(
                             this.context,
                             this.messageService,
@@ -118,9 +117,7 @@ public class MessagePlayerServiceImpl implements MessagePlayerService {
                 logger.debug("creating new player {}", key);
             } else {
                 // make sure data model is updated as its status may have changed after the player has been created
-                if (messageModel.getType() == MessageType.FILE &&
-                    MimeUtil.isAudioFile(messageModel.getFileData().getMimeType()) &&
-                    messageModel.getFileData().getRenderingType() == FileData.RENDERING_MEDIA) {
+                if (messageModel.getType() == MessageType.FILE && MimeUtil.isVoiceMessage(messageModel.getFileData())) {
                     o.setData(messageModel.getFileData());
                 }
                 // F1Whisper: a voice player kept alive for background playback carries the controller

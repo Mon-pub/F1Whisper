@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Субтитри офлайн</string>
+    <string name="offline_captions_off">Вимкнено</string>
+    <string name="offline_captions_auto">Визначати мову автоматично</string>
+    <string name="offline_captions_detected">Автоматично (%1$s)</string>
+    <string name="offline_captions_loading">Створення субтитрів…</string>
+    <string name="offline_captions_failed">Не вдалося створити субтитри. Виберіть мову й повторіть спробу.</string>
+
+    <string name="offline_languages">Мови для роботи офлайн</string>
+    <string name="offline_local">Аудіо й текст залишаються на цьому пристрої</string>
+    <string name="offline_storage">Установлено: %1$s · У черзі: %2$s</string>
+    <string name="offline_speech">Розпізнавання мовлення</string>
+    <string name="offline_speech_tip">Пакети для розпізнавання мовлення завантажуються автоматично під час першого використання. Для роботи офлайн їх можна заздалегідь завантажити тут.</string>
+    <string name="offline_live_title">Показувати текст під час запису</string>
+    <string name="offline_live_summary">Надішліть запис як голосове повідомлення або відредагуйте й надішліть текст замість запису.</string>
+    <string name="offline_metered">Завантажувати мовні пакети лише в мережах із необмеженим трафіком</string>
+    <string name="offline_pending">У черзі · %1$s</string>
+    <string name="offline_downloading">Завантаження · %1$d%% · Натисніть, щоб призупинити</string>
+    <string name="offline_available">Завантажити · %1$s</string>
+    <string name="offline_installed">Завантажено · %1$s · Натисніть, щоб видалити</string>
+    <string name="offline_paused">Призупинено · Натисніть, щоб продовжити</string>
+    <string name="offline_failed">Помилка завантаження · Натисніть, щоб повторити спробу</string>
+    <string name="offline_remove">Видалити пакет «%1$s» із цього пристрою?</string>
+    <string name="offline_detecting">Визначення мови…</string>
+    <string name="offline_fetching">Завантаження пакета «%1$s» · %2$d%%</string>
+    <string name="offline_pack_failed">Не вдалося завантажити пакет «%1$s». Перевірте підключення до інтернету й повторіть спробу.</string>
+    <string name="offline_need_wifi">Щоб завантажити цей мовний пакет, підключіться до мережі з необмеженим трафіком.</string>
+    <string name="offline_missing_language">Розпізнавання мовлення недоступне для цієї мови: %1$s.</string>
+    <string name="offline_unidentified">Не вдалося визначити мову. Виберіть її вручну.</string>
+    <string name="offline_no_speech">Не вдалося розпізнати мовлення. Спробуйте вибрати мову вручну.</string>
+
+    <string name="live_transcript_listening">Слухаю… Текст залишається на цьому пристрої.</string>
+    <string name="live_transcript_unavailable">Розшифровка під час запису недоступна. Ви й далі можете записувати звук.</string>
+    <string name="voice_send_as_text">Надіслати як текст</string>
+    <string name="voice_send_audio">Надіслати аудіо</string>
+    <string name="voice_text_send_failed">Не вдалося надіслати текст. Ваш запис досі доступний.</string>
+
+
+    <string name="voice_transcribe">Розшифрувати</string>
+    <string name="voice_transcript_title">Розшифровка голосового повідомлення</string>
+    <string name="voice_transcript_collapse">Згорнути розшифровку</string>
+    <string name="voice_transcript_auto">Визначити мову</string>
+    <string name="voice_transcript_detected">Визначена мова: %1$s</string>
+    <string name="voice_transcript_downloading">Завантаження голосового повідомлення…</string>
+    <string name="voice_transcript_running">Розшифрування на цьому пристрої…</string>
+    <string name="voice_transcript_failed">Не вдалося розшифрувати це голосове повідомлення.</string>
+</resources>

@@ -22,8 +22,8 @@
         android:layout_height="48dp"
         android:layout_centerVertical="true"
         android:layout_marginStart="50dp"
-        android:layout_marginEnd="10dp"
-        android:layout_toStartOf="@+id/document_size_view"
+        android:layout_marginEnd="4dp"
+        android:layout_toStartOf="@+id/speed_container"
         android:enabled="false"
         android:paddingStart="6dp"
         android:paddingEnd="6dp"
@@ -35,23 +35,22 @@
         app:barWidth="3dp"
         app:spaceWidth="2dp" />
 
-    <TextView
-        android:id="@+id/document_size_view"
-        style="@style/Threema.Bubble.Text.Body.Small"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:layout_marginEnd="4dp"
-        android:layout_toStartOf="@+id/speed_container"
-        android:text="00:00" />
-
-    <FrameLayout
+    <LinearLayout
         android:id="@+id/speed_container"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
-        android:minWidth="56dp">
+        android:layout_toStartOf="@+id/audio_action"
+        android:gravity="center"
+        android:minWidth="52dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/document_size_view"
+            style="@style/Threema.Bubble.Text.Body.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/read_on_button"
@@ -61,6 +60,15 @@
             android:layout_gravity="center"
             android:visibility="gone"
             tools:text="1.5x" />
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/audio_action"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true">
 
         <ImageView
             android:id="@+id/audio_message_icon"
@@ -72,6 +80,15 @@
             android:importantForAccessibility="no"
             android:padding="8dp"
             app:srcCompat="@drawable/ic_microphone_outline" />
+
+        <ch.threema.app.offline.VoiceTranscriptButton
+            android:id="@+id/voice_transcribe"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/voice_transcribe"
+            android:padding="0dp"
+            android:visibility="gone" />
 
     </FrameLayout>
 

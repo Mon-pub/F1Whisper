@@ -17,7 +17,7 @@ import kotlin.test.assertTrue
 /**
  * F1Whisper: applying the same emoji reaction twice must be a no-op, not an error.
  *
- * The failure this reproduces: six `EmojiReactionEntryCreateException`s in 13 days of device logs, each wrapping a
+ * The failure this reproduces: an `EmojiReactionEntryCreateException` wrapping a
  * `SQLiteConstraintException: UNIQUE constraint failed: group_reactions.messageId, senderIdentity, emojiSequence`,
  * logged at ERROR and costing the reaction. The table declares its unique key `ON CONFLICT REPLACE`, but the insert
  * passed an explicit `CONFLICT_ROLLBACK`, and a per-statement conflict algorithm overrides the table-level clause.

@@ -29,9 +29,8 @@ private const val STATE_RETENTION_MS = 60_000L
 /**
  * F1Whisper: rate-limits OUTGOING typing indicators, one conversation at a time.
  *
- * Typing indicators were 54% of all outbound end-to-end messages in 13 days of device logs - 4603 of 8524 - and 54% of
- * everything wrapped in Forward Security, each one burning a ratchet counter. The group indicator is the expensive
- * half: 242 typing events became 2516 wire messages, a measured fan-out of 10.4, against 386 for group text.
+ * Each indicator wrapped in Forward Security consumes a ratchet counter. A single group typing event
+ * generates a separate message for each recipient.
  *
  * This gate sits at the SERVICE entry rather than in the composer's watcher, because the watcher is not the only
  * caller: legacy Web's `IsTypingHandler` calls [ContactService.sendTypingIndicator] directly and bypasses it entirely.

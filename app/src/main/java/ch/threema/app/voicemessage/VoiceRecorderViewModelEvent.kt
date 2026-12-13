@@ -31,6 +31,8 @@ sealed interface VoiceRecorderViewModelEvent {
 
     data object Sent : VoiceRecorderViewModelEvent
 
+    data object TextSendFailed : VoiceRecorderViewModelEvent
+
     data object ConfirmationRequiredToDiscard : VoiceRecorderViewModelEvent
 
     data object Discarded : VoiceRecorderViewModelEvent

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Undertekster uten nett</string>
+    <string name="offline_captions_off">Av</string>
+    <string name="offline_captions_auto">Gjenkjenn språk automatisk</string>
+    <string name="offline_captions_detected">Automatisk (%1$s)</string>
+    <string name="offline_captions_loading">Lager undertekster…</string>
+    <string name="offline_captions_failed">Kunne ikke lage undertekster. Velg et språk og prøv igjen.</string>
+
+    <string name="offline_languages">Språk for bruk uten nett</string>
+    <string name="offline_local">Lyd og tekst blir værende på denne enheten</string>
+    <string name="offline_storage">Installert: %1$s · I kø: %2$s</string>
+    <string name="offline_speech">Talegjenkjenning</string>
+    <string name="offline_speech_tip">Talepakker lastes ned automatisk første gang du bruker dem. Du kan også laste dem ned her for bruk uten nett.</string>
+    <string name="offline_live_title">Vis tekst under opptak</string>
+    <string name="offline_live_summary">Send opptaket som en lydmelding, eller rediger og send teksten i stedet.</string>
+    <string name="offline_metered">Last bare ned språkpakker via nettverk uten datagrense</string>
+    <string name="offline_pending">I kø · %1$s</string>
+    <string name="offline_downloading">Laster ned · %1$d%% · Trykk for å sette på pause</string>
+    <string name="offline_available">Last ned · %1$s</string>
+    <string name="offline_installed">Lastet ned · %1$s · Trykk for å fjerne</string>
+    <string name="offline_paused">Satt på pause · Trykk for å fortsette</string>
+    <string name="offline_failed">Nedlasting mislyktes · Trykk for å prøve igjen</string>
+    <string name="offline_remove">Vil du fjerne %1$s fra denne enheten?</string>
+    <string name="offline_detecting">Gjenkjenner språk…</string>
+    <string name="offline_fetching">Laster ned %1$s · %2$d%%</string>
+    <string name="offline_pack_failed">Kunne ikke laste ned %1$s. Sjekk tilkoblingen og prøv igjen.</string>
+    <string name="offline_need_wifi">Koble til et nettverk uten datagrense for å laste ned dette språket.</string>
+    <string name="offline_missing_language">Talegjenkjenning er ikke tilgjengelig for %1$s.</string>
+    <string name="offline_unidentified">Kunne ikke gjenkjenne språket. Velg det manuelt.</string>
+    <string name="offline_no_speech">Ingen tale gjenkjent. Prøv å velge språket manuelt.</string>
+
+    <string name="live_transcript_listening">Lytter… Teksten som vises under opptaket, blir værende på denne enheten.</string>
+    <string name="live_transcript_unavailable">Direktetranskripsjon er ikke tilgjengelig. Du kan fortsatt ta opp lyd.</string>
+    <string name="voice_send_as_text">Send som tekst</string>
+    <string name="voice_send_audio">Send lyd</string>
+    <string name="voice_text_send_failed">Kunne ikke sende teksten. Opptaket er fortsatt tilgjengelig.</string>
+
+
+    <string name="voice_transcribe">Transkriber</string>
+    <string name="voice_transcript_title">Transkripsjon av lydmelding</string>
+    <string name="voice_transcript_collapse">Skjul transkripsjonen</string>
+    <string name="voice_transcript_auto">Gjenkjenn språk</string>
+    <string name="voice_transcript_detected">Gjenkjent: %1$s</string>
+    <string name="voice_transcript_downloading">Laster ned lydmelding…</string>
+    <string name="voice_transcript_running">Transkriberer på denne enheten…</string>
+    <string name="voice_transcript_failed">Kunne ikke transkribere denne lydmeldingen.</string>
+</resources>

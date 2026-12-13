@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">離線字幕</string>
+    <string name="offline_captions_off">關閉</string>
+    <string name="offline_captions_auto">自動偵測語言</string>
+    <string name="offline_captions_detected">自動（%1$s）</string>
+    <string name="offline_captions_loading">正在產生字幕…</string>
+    <string name="offline_captions_failed">無法產生字幕。請選擇語言後再試一次。</string>
+
+    <string name="offline_languages">離線語言</string>
+    <string name="offline_local">音訊和文字只會保留在這部裝置上</string>
+    <string name="offline_storage">已安裝：%1$s · 等待下載：%2$s</string>
+    <string name="offline_speech">語音辨識</string>
+    <string name="offline_speech_tip">首次使用時會自動下載語音套件。您也可以在這裡預先下載，以便離線使用。</string>
+    <string name="offline_live_title">錄音時顯示文字</string>
+    <string name="offline_live_summary">您可以將錄音當作語音訊息傳送，也可以編輯逐字稿後改傳文字訊息。</string>
+    <string name="offline_metered">僅在使用不按流量計費的網路時下載語言套件</string>
+    <string name="offline_pending">等待下載 · %1$s</string>
+    <string name="offline_downloading">下載中 · %1$d%% · 輕觸即可暫停</string>
+    <string name="offline_available">下載 · %1$s</string>
+    <string name="offline_installed">已下載 · %1$s · 輕觸即可移除</string>
+    <string name="offline_paused">已暫停 · 輕觸即可繼續下載</string>
+    <string name="offline_failed">下載失敗 · 輕觸即可重試</string>
+    <string name="offline_remove">要從這部裝置移除「%1$s」語言套件嗎？</string>
+    <string name="offline_detecting">正在偵測語言…</string>
+    <string name="offline_fetching">正在下載%1$s · %2$d%%</string>
+    <string name="offline_pack_failed">無法下載%1$s。請檢查網路連線後再試一次。</string>
+    <string name="offline_need_wifi">請連上不按流量計費的網路，才能下載這個語言套件。</string>
+    <string name="offline_missing_language">語音辨識不支援%1$s。</string>
+    <string name="offline_unidentified">無法辨識語言。請手動選擇。</string>
+    <string name="offline_no_speech">未辨識出任何語音。請試著手動選擇語言。</string>
+
+    <string name="live_transcript_listening">正在聆聽… 即時逐字稿只會保留在這部裝置上。</string>
+    <string name="live_transcript_unavailable">目前無法顯示即時逐字稿。您仍可繼續錄音。</string>
+    <string name="voice_send_as_text">以文字傳送</string>
+    <string name="voice_send_audio">傳送語音</string>
+    <string name="voice_text_send_failed">無法傳送文字。您的錄音仍可使用。</string>
+
+
+    <string name="voice_transcribe">轉成文字</string>
+    <string name="voice_transcript_title">語音逐字稿</string>
+    <string name="voice_transcript_collapse">收合逐字稿</string>
+    <string name="voice_transcript_auto">偵測語言</string>
+    <string name="voice_transcript_detected">偵測到的語言：%1$s</string>
+    <string name="voice_transcript_downloading">正在下載語音訊息…</string>
+    <string name="voice_transcript_running">正在這部裝置上將語音轉成文字…</string>
+    <string name="voice_transcript_failed">無法將這則語音訊息轉成文字。</string>
+</resources>

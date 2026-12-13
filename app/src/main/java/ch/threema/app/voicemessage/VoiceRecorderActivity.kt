@@ -1,7 +1,8 @@
 package ch.threema.app.voicemessage
 
 import android.Manifest.permission
-import android.animation.LayoutTransition
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothHeadset
@@ -17,20 +18,31 @@ import android.media.AudioManager.OnAudioFocusChangeListener
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.transition.ChangeBounds
+import android.transition.Fade
+import android.transition.TransitionManager
+import android.transition.TransitionSet
 import android.view.Choreographer
+import android.view.HapticFeedbackConstants
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
+import android.view.animation.DecelerateInterpolator
+import android.widget.EditText
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.SeekBar.OnSeekBarChangeListener
 import android.widget.TextView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
-import androidx.core.view.isGone
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -42,6 +54,7 @@ import ch.threema.app.di.DIJavaCompat.isSessionScopeReady
 import ch.threema.app.dialogs.GenericAlertDialog
 import ch.threema.app.dialogs.GenericAlertDialog.DialogClickListener
 import ch.threema.app.messagereceiver.MessageReceiver
+import ch.threema.app.offline.LivePreview
 import ch.threema.app.preference.service.PreferenceService
 import ch.threema.app.services.ActivityService
 import ch.threema.app.ui.AudioTrimView
@@ -57,6 +70,7 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
@@ -97,7 +111,8 @@ class VoiceRecorderActivity : ThreemaAppCompatActivity(), OnAudioFocusChangeList
 
     private var hasAudioFocus = false
 
-    private var blinkingJob: Job? = null
+    private var pulse: ObjectAnimator? = null
+    private lateinit var micWaveform: MicWaveformView
     private var keepAliveJob: Job? = null
 
     private lateinit var audioManager: AudioManager
@@ -180,14 +195,14 @@ class VoiceRecorderActivity : ThreemaAppCompatActivity(), OnAudioFocusChangeList
     }
 
     private fun postPermissionOnCreate(wasRecreated: Boolean) {
-        findViewById<LinearLayout>(R.id.button_layout).apply {
-            layoutTransition.enableTransitionType(LayoutTransition.APPEARING or LayoutTransition.DISAPPEARING)
-        }
-
         timerText = findViewById(R.id.timer_text)
+        micWaveform = findViewById(R.id.mic_waveform)
+        micWaveform.level = { viewModel.micLevel }
+        setupTranscript()
 
         sendButton = findViewById(R.id.send_button)
         sendButton.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             viewModel.send()
         }
 
@@ -274,6 +289,131 @@ class VoiceRecorderActivity : ThreemaAppCompatActivity(), OnAudioFocusChangeList
         }
     }
 
+    private fun setupTranscript() {
+        val root = findViewById<ViewGroup>(R.id.parent_layout)
+        val sheet = findViewById<ViewGroup>(R.id.bottom_sheet)
+        val controls = findViewById<View>(R.id.recorder_controls)
+        val panel = findViewById<View>(R.id.transcript_panel)
+        val status = findViewById<TextView>(R.id.transcript_status)
+        val progress = findViewById<View>(R.id.transcript_progress)
+        val symbol = findViewById<View>(R.id.transcript_symbol)
+        val words = findViewById<RecorderTranscriptView>(R.id.live_transcript)
+        val editor = findViewById<EditText>(R.id.transcript_editor)
+        val edit = findViewById<MaterialButton>(R.id.edit_transcript)
+        val send = findViewById<MaterialButton>(R.id.send_as_text)
+        val actions = findViewById<View>(R.id.transcript_actions)
+        val keyboard = WindowInsetsControllerCompat(window, editor)
+        send.icon = send.icon?.mutate()?.apply { isAutoMirrored = true }
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+            val safe = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime(),
+            )
+            view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
+            insets
+        }
+        root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            val available = root.height - root.paddingTop - root.paddingBottom
+            val lines = ((available - (124 * resources.displayMetrics.density)) / editor.lineHeight).toInt().coerceIn(1, 6)
+            if (editor.maxLines != lines) {
+                editor.minLines = minOf(2, lines)
+                editor.maxLines = lines
+            }
+        }
+        sheet.doOnPreDraw {
+            sheet.translationY = sheet.height * 0.6f
+            sheet.alpha = 0f
+            sheet.animate().translationY(0f).alpha(1f).setDuration(280).setInterpolator(DecelerateInterpolator(2f)).start()
+        }
+        editor.doAfterTextChanged {
+            if (viewModel.transcriptMode.value == TranscriptMode.Editing) {
+                viewModel.textDraft = it.toString()
+                send.isEnabled = !it.isNullOrBlank()
+                send.alpha = if (send.isEnabled) 1f else 0.5f
+            }
+        }
+        edit.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            if (viewModel.transcriptMode.value == TranscriptMode.Voice) {
+                viewModel.useTranscript(sendNow = false)
+            } else {
+                viewModel.cancelTextEdit()
+            }
+        }
+        send.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            if (viewModel.transcriptMode.value == TranscriptMode.Editing) {
+                viewModel.sendEditedText()
+            } else {
+                viewModel.useTranscript(sendNow = true)
+            }
+        }
+        var previous: LivePreview? = null
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                combine(viewModel.livePreview, viewModel.transcriptMode, viewModel.state) { preview, mode, state ->
+                    (if (state.listenOnce) null else preview) to mode
+                }.collect { (preview, mode) ->
+                    val editing = mode == TranscriptMode.Editing
+                    val busy = mode == TranscriptMode.Preparing || mode == TranscriptMode.Sending
+                    val hasText = preview is LivePreview.Words && (preview.committed.isNotBlank() || preview.partial.isNotBlank())
+                    val showActions = hasText || mode != TranscriptMode.Voice
+                    if (sheet.isLaidOut &&
+                        (editing != editor.isVisible || panel.isVisible != (preview != null) || actions.isVisible != showActions)
+                    ) {
+                        val transition = TransitionSet().apply {
+                            addTransition(ChangeBounds().setDuration(230))
+                            addTransition(Fade().setDuration(150))
+                            interpolator = DecelerateInterpolator(1.6f)
+                        }
+                        TransitionManager.beginDelayedTransition(root, transition)
+                    }
+                    panel.isVisible = preview != null
+                    controls.isVisible = mode == TranscriptMode.Voice
+                    status.text = when {
+                        mode == TranscriptMode.Sending -> getString(R.string.state_sending)
+                        editing -> getString(R.string.voice_transcript_title)
+                        preview is LivePreview.Status -> preview.text
+                        preview is LivePreview.Detecting -> getString(R.string.offline_detecting)
+                        preview is LivePreview.Unavailable -> getString(R.string.live_transcript_unavailable)
+                        busy -> getString(R.string.voice_transcript_running)
+                        hasText -> getString(R.string.voice_transcript_title)
+                        else -> getString(R.string.live_transcript_listening)
+                    }
+                    progress.isVisible = busy || preview is LivePreview.Detecting
+                    symbol.isVisible = !progress.isVisible
+                    actions.isVisible = showActions
+                    edit.isVisible = mode != TranscriptMode.Sending
+                    val cancel = mode != TranscriptMode.Voice
+                    if (edit.isActivated != cancel) {
+                        edit.isActivated = cancel
+                        edit.setIconResource(if (cancel) R.drawable.ic_close else R.drawable.ic_edit)
+                        edit.setText(if (cancel) R.string.cancel else R.string.edit)
+                    }
+                    words.isVisible = hasText && mode != TranscriptMode.Sending && !editing
+                    if (preview is LivePreview.Words && words.isVisible && preview != previous) {
+                        words.render(preview)
+                        previous = preview
+                    }
+                    send.isVisible = !busy
+                    send.isEnabled = !editing || viewModel.textDraft.isNotBlank()
+                    send.alpha = if (send.isEnabled) 1f else 0.5f
+                    if (editing && !editor.isVisible) {
+                        editor.isVisible = true
+                        editor.setText(viewModel.textDraft)
+                        editor.setSelection(editor.length())
+                        editor.requestFocus()
+                        editor.post { if (editor.isShown) keyboard.show(WindowInsetsCompat.Type.ime()) }
+                    } else if (!editing && editor.isVisible) {
+                        keyboard.hide(WindowInsetsCompat.Type.ime())
+                        editor.clearFocus()
+                        editor.isVisible = false
+                        editor.text.clear()
+                    }
+                }
+            }
+        }
+    }
+
     private fun onViewModelEvent(event: VoiceRecorderViewModelEvent) {
         when (event) {
             is VoiceRecorderViewModelEvent.FailedToCreateAudioOutputFile -> {
@@ -306,6 +446,7 @@ class VoiceRecorderActivity : ThreemaAppCompatActivity(), OnAudioFocusChangeList
             VoiceRecorderViewModelEvent.Sent -> {
                 finish()
             }
+            VoiceRecorderViewModelEvent.TextSendFailed -> showToast(R.string.voice_text_send_failed, ToastDuration.LONG)
             VoiceRecorderViewModelEvent.FailedToDetermineDuration -> {
                 showToast(R.string.unable_to_determine_recording_length, ToastDuration.LONG)
             }
@@ -355,7 +496,7 @@ class VoiceRecorderActivity : ThreemaAppCompatActivity(), OnAudioFocusChangeList
         val mediaState = screenState.mediaState
 
         // Button to pause or resume the recording
-        recordingPauseResumeButton.isInvisible = mediaState !is MediaState.Record
+        recordingPauseResumeButton.isVisible = mediaState is MediaState.Record
         if (mediaState is MediaState.Record) {
             if (mediaState.isRecording) {
                 recordingPauseResumeButton.clearColorFilter()
@@ -403,7 +544,7 @@ class VoiceRecorderActivity : ThreemaAppCompatActivity(), OnAudioFocusChangeList
             when (mediaState) {
                 is MediaState.Record -> R.string.stop
                 is MediaState.FinishedRecording -> R.string.play
-                is MediaState.Playback -> if (mediaState.isPlaying) R.string.stop else R.string.play
+                is MediaState.Playback -> if (mediaState.isPlaying) R.string.pause else R.string.play
             },
         )
         playButton.setOnClickListener(
@@ -458,16 +599,18 @@ class VoiceRecorderActivity : ThreemaAppCompatActivity(), OnAudioFocusChangeList
 
         val currentlyRecording = mediaState is MediaState.Record && mediaState.isRecording
         val currentlyPlaying = mediaState is MediaState.Playback && mediaState.isPlaying
+        micWaveform.recording = currentlyRecording && viewModel.livePreview.value != null
+        micWaveform.isInvisible = mediaState !is MediaState.Record
         if (currentlyRecording || currentlyPlaying) {
             startBlinking()
         } else {
             stopBlinking()
-            recordingOrPlayingIndicator.isGone = true
+            recordingOrPlayingIndicator.isInvisible = true
         }
 
         when (mediaState) {
             is MediaState.Record -> timerText.text = mediaState.duration.toHMMSS()
-            is MediaState.FinishedRecording -> timerText.text = "00:00"
+            is MediaState.FinishedRecording -> Unit
             is MediaState.Playback -> {}
         }
 
@@ -585,27 +728,30 @@ class VoiceRecorderActivity : ThreemaAppCompatActivity(), OnAudioFocusChangeList
     }
 
     private fun startBlinking() {
-        if (blinkingJob?.isActive == true) {
-            return
-        }
-        logger.debug("startBlinking")
-        blinkingJob = lifecycleScope.launch {
-            while (isActive) {
-                recordingOrPlayingIndicator.isInvisible = !recordingOrPlayingIndicator.isInvisible
-                delay(600.milliseconds)
-            }
+        if (pulse != null) return
+        recordingOrPlayingIndicator.isVisible = true
+        pulse = ObjectAnimator.ofFloat(recordingOrPlayingIndicator, View.ALPHA, 1f, 0.35f).apply {
+            duration = 640
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
+            start()
         }
     }
 
     private fun stopBlinking() {
-        logger.debug("stopBlinking")
-        blinkingJob?.cancel()
+        pulse?.cancel()
+        pulse = null
+        recordingOrPlayingIndicator.alpha = 1f
     }
 
     override fun enableOnBackPressedCallback() = true
 
     override fun handleOnBackPressed() {
-        showDiscardConfirmationDialog()
+        if (viewModel.transcriptMode.value == TranscriptMode.Voice) {
+            showDiscardConfirmationDialog()
+        } else {
+            viewModel.cancelTextEdit()
+        }
     }
 
     private fun requestAudioFocus() {
@@ -683,9 +829,10 @@ class VoiceRecorderActivity : ThreemaAppCompatActivity(), OnAudioFocusChangeList
     }
 
     override fun onDestroy() {
+        pulse?.cancel()
         logger.debug("onDestroy - isChangingConfigurations: {}", isChangingConfigurations)
         Choreographer.getInstance().removeFrameCallback(updateSeekbarCallback)
-        audioTrimView.clearPlayhead()
+        if (::audioTrimView.isInitialized) audioTrimView.clearPlayhead()
         if (checkIsBluetoothEnabled()) {
             // Keep bluetooth sco connection and audio focus during an activity recreate
             if (!isChangingConfigurations) {

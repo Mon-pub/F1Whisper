@@ -34,9 +34,7 @@ enum class ListenOnceSettlement {
  * callbacks, so leaving the chat, a controller disconnect, a playback error, an idle transition or the service being
  * destroyed all ended the session while leaving the in-memory registry saying it was live. The durable row stayed
  * claimed-and-unburned and the bubble's repair path correctly refused to touch it, because the registry still named an
- * owner. Recovery then waited for process death. In the supplied trace, incoming 3476 and the 1:1 control 998 both
- * reached this state: claimed, playback begun, the user left the chat, the media service stopped, and no burn and no
- * release followed.
+ * owner. Recovery then waited for process death.
  *
  * No Android imports, so both rules are unit-testable without a device, and both are called from the production paths
  * they govern rather than restated there.

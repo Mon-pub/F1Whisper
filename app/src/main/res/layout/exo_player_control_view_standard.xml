@@ -44,6 +44,13 @@
             android:layout_gravity="center_vertical|end"
             android:layoutDirection="ltr">
 
+            <!-- Shared with the audio viewer. Only decrypted videos enable this button. -->
+            <ImageButton
+                android:id="@+id/offline_captions_button"
+                style="@style/ExoStyledControls.Button.Bottom.CC"
+                android:contentDescription="@string/offline_captions_title"
+                android:visibility="gone" />
+
             <ImageButton
                 android:id="@id/exo_settings"
                 style="@style/ExoStyledControls.Button.Bottom.Settings" />

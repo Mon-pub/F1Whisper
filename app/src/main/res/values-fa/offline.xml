@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">زیرنویس آفلاین</string>
+    <string name="offline_captions_off">خاموش</string>
+    <string name="offline_captions_auto">تشخیص خودکار زبان</string>
+    <string name="offline_captions_detected">خودکار (%1$s)</string>
+    <string name="offline_captions_loading">در حال ایجاد زیرنویس…</string>
+    <string name="offline_captions_failed">زیرنویس ایجاد نشد. زبانی را انتخاب کنید و دوباره تلاش کنید.</string>
+
+    <string name="offline_languages">زبان‌های آفلاین</string>
+    <string name="offline_local">صدا و متن در همین دستگاه می‌مانند</string>
+    <string name="offline_storage">نصب‌شده: %1$s · در صف: %2$s</string>
+    <string name="offline_speech">تشخیص گفتار</string>
+    <string name="offline_speech_tip">بسته‌های تشخیص گفتار در اولین استفاده به‌طور خودکار دانلود می‌شوند. برای استفادهٔ آفلاین می‌توانید آن‌ها را از اینجا هم دانلود کنید.</string>
+    <string name="offline_live_title">نمایش متن هنگام ضبط</string>
+    <string name="offline_live_summary">صدای ضبط‌شده را به‌صورت پیام صوتی بفرستید یا به‌جای آن متن را ویرایش و ارسال کنید.</string>
+    <string name="offline_metered">دانلود بسته‌های زبان فقط از طریق شبکه‌های بدون محدودیت حجم</string>
+    <string name="offline_pending">در صف · %1$s</string>
+    <string name="offline_downloading">در حال دانلود · %1$d%% · برای مکث ضربه بزنید</string>
+    <string name="offline_available">دانلود · %1$s</string>
+    <string name="offline_installed">دانلود شد · %1$s · برای حذف ضربه بزنید</string>
+    <string name="offline_paused">متوقف شده · برای ادامه ضربه بزنید</string>
+    <string name="offline_failed">دانلود ناموفق بود · برای تلاش مجدد ضربه بزنید</string>
+    <string name="offline_remove">%1$s از این دستگاه حذف شود؟</string>
+    <string name="offline_detecting">در حال تشخیص زبان…</string>
+    <string name="offline_fetching">در حال دانلود %1$s · %2$d%%</string>
+    <string name="offline_pack_failed">دانلود %1$s ناموفق بود. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="offline_need_wifi">برای دانلود این زبان به شبکه‌ای بدون محدودیت حجم متصل شوید.</string>
+    <string name="offline_missing_language">تشخیص گفتار برای زبان %1$s در دسترس نیست.</string>
+    <string name="offline_unidentified">زبان تشخیص داده نشد. آن را به‌صورت دستی انتخاب کنید.</string>
+    <string name="offline_no_speech">گفتاری تشخیص داده نشد. زبان را به‌صورت دستی انتخاب کنید و دوباره امتحان کنید.</string>
+
+    <string name="live_transcript_listening">در حال گوش دادن… متنی که هنگام ضبط می‌بینید در همین دستگاه می‌ماند.</string>
+    <string name="live_transcript_unavailable">نمایش هم‌زمان متن در دسترس نیست. همچنان می‌توانید صدا ضبط کنید.</string>
+    <string name="voice_send_as_text">ارسال به‌صورت متن</string>
+    <string name="voice_send_audio">ارسال صدا</string>
+    <string name="voice_text_send_failed">متن ارسال نشد. صدای ضبط‌شده همچنان در دسترس است.</string>
+
+
+    <string name="voice_transcribe">تبدیل به متن</string>
+    <string name="voice_transcript_title">متن پیام صوتی</string>
+    <string name="voice_transcript_collapse">جمع کردن متن</string>
+    <string name="voice_transcript_auto">تشخیص زبان</string>
+    <string name="voice_transcript_detected">زبان تشخیص‌داده‌شده: %1$s</string>
+    <string name="voice_transcript_downloading">در حال دانلود پیام صوتی…</string>
+    <string name="voice_transcript_running">در حال تبدیل گفتار به متن در همین دستگاه…</string>
+    <string name="voice_transcript_failed">تبدیل این پیام صوتی به متن امکان‌پذیر نبود.</string>
+</resources>

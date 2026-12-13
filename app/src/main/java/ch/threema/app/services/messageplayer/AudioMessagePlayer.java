@@ -341,8 +341,7 @@ public class AudioMessagePlayer extends MessagePlayer {
      * session can end left the registry saying it was still live: leaving the chat, a controller disconnect, a playback
      * error, an idle transition, the media service being destroyed. The durable row stayed claimed-and-unburned, and the
      * bubble's repair path correctly refused to finish it because a live owner means the claim is not abandoned. Nothing
-     * recovered until the process died. In the supplied trace, incoming 3476 and the 1:1 control 998 both ended exactly
-     * there: claimed, playback begun, chat left, media service stopped, no burn and no release.</p>
+     * recovered until the process died.</p>
      *
      * <p>Idempotent by construction: the first route to arrive is the one that owns the settlement, and the rest see
      * that the token is no longer registered. The decision itself is
@@ -843,4 +842,3 @@ public class AudioMessagePlayer extends MessagePlayer {
         }
     }
 }
-

@@ -792,6 +792,16 @@
         <item name="chipStrokeWidth">0dp</item>
     </style>
 
+    <style name="RecorderControl">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/selector_compose_button</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="tint">?attr/colorOnSurface</item>
+    </style>
+
     <style name="Threema.TextButton" parent="@style/Widget.Material3.Button.TextButton">
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0</item>

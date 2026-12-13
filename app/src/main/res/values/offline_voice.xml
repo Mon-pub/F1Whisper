@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_transcribe">Transcribe</string>
+    <string name="voice_transcript_title">Voice transcript</string>
+    <string name="voice_transcript_collapse">Collapse transcript</string>
+    <string name="voice_transcript_auto">Detect language</string>
+    <string name="voice_transcript_detected">Detected: %1$s</string>
+    <string name="voice_transcript_downloading">Downloading voice message…</string>
+    <string name="voice_transcript_running">Transcribing on this device…</string>
+    <string name="voice_transcript_failed">Could not transcribe this voice message.</string>
+</resources>

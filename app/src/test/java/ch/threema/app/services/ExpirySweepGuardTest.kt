@@ -11,8 +11,8 @@ import kotlin.test.fail
  * F1Whisper: architecture fitness test guarding against the re-entrancy defect coming back.
  *
  * [ExpirySweepTest] proves the *helper* is safe. It does nothing to stop someone writing
- * `for (ConversationModel conv : this.conversationCache) { ... enforceIfExpired ... }` again next year — which is
- * exactly how the `6.4.3o-37` crash loop entered, survived three releases, and was only found in a 101 MB user log.
+ * `for (ConversationModel conv : this.conversationCache) { ... enforceIfExpired ... }` and mutating the cache
+ * during iteration.
  * This test scans source text so a new call site cannot land unreviewed.
  *
  * ## What it enforces
@@ -30,8 +30,6 @@ import kotlin.test.fail
  * Three files mention `enforceIfExpired` only in prose: [ExpirySweep]'s own Javadoc, and comments in
  * `MessageServiceImpl` and `ConversationNotificationUtil` (the latter writes the full call syntax inside a comment).
  * A naive text match would fail on the very file the fix introduced, and such a guard gets deleted within a week.
- *
- * Design: `.claude/tasks/conversation-cache-reentrancy-crash.md`.
  */
 class ExpirySweepGuardTest {
     private enum class ScanState { CODE, LINE_COMMENT, BLOCK_COMMENT, STRING, CHAR, RAW_STRING }

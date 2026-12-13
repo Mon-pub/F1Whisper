@@ -9,10 +9,8 @@ import kotlin.test.assertTrue
  * F1Whisper: regression tests for [ConnectionRestartDecision], the restart rule of
  * `LifetimeServiceImpl.ensureConnection()`.
  *
- * These tests exist because of a real, total loss of messaging on `6.4.3o-37`. The in-app diagnostics
- * report, exported by the user *during* the incident, showed `csp state: DISCONNECTED` while every
- * network probe came back OK, including a complete CSP hello to the chat server. The app was not
- * reconnecting and only a force-close restored service.
+ * A connection can stay DISCONNECTED without retrying even while every network probe succeeds,
+ * including a complete CSP hello to the chat server.
  *
  * The cause was a one-way latch. `LifetimeServiceImpl.active` is cleared in exactly one place, behind
  * a guard requiring zero unpausable connection slots, and on onprem `ThreemaPushService` holds an
@@ -24,8 +22,6 @@ import kotlin.test.assertTrue
  * **inline** so it does not call production code: if it did, fixing production would silently stop it
  * reproducing and it would become a test that cannot fail. It is the control; every other case is the
  * treatment.
- *
- * Design: `.claude/tasks/connection-wedge-hardening-and-diagnostics.md` (task 3, finding F0).
  */
 class ConnectionRestartDecisionTest {
     // ---- The defect itself, reproduced inline. This is the shape that must never come back. ----

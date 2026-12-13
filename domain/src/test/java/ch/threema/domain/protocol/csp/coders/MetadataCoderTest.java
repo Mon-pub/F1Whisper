@@ -62,7 +62,6 @@ public class MetadataCoderTest {
     }
 
     // F1Whisper: per-message disappearing timer in the encrypted metadata box.
-    // See .claude/tasks/disappearing-per-message-timer-metadata.md
 
     /**
      * (a) A timer of 30 seconds survives the round trip and is reported as present.

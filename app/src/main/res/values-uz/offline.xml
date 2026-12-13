@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_captions_title">Oflayn subtitrlar</string>
+    <string name="offline_captions_off">Oʻchiq</string>
+    <string name="offline_captions_auto">Tilni avtomatik aniqlash</string>
+    <string name="offline_captions_detected">Avtomatik (%1$s)</string>
+    <string name="offline_captions_loading">Subtitrlar yaratilmoqda…</string>
+    <string name="offline_captions_failed">Subtitrlarni yaratib boʻlmadi. Tilni tanlab, qayta urinib koʻring.</string>
+
+    <string name="offline_languages">Oflayn tillar</string>
+    <string name="offline_local">Audio va matn shu qurilmada qoladi</string>
+    <string name="offline_storage">Oʻrnatilgan: %1$s · Navbatda: %2$s</string>
+    <string name="offline_speech">Nutqni tanish</string>
+    <string name="offline_speech_tip">Nutqni tanish paketlari ilk bor ishlatilganda avtomatik yuklab olinadi. Oflayn ishlatish uchun ularni shu yerdan ham yuklab olishingiz mumkin.</string>
+    <string name="offline_live_title">Yozib olish paytida matnni koʻrsatish</string>
+    <string name="offline_live_summary">Yozuvni ovozli xabar sifatida yuboring yoki uning oʻrniga matnni tahrirlab yuboring.</string>
+    <string name="offline_metered">Til paketlarini faqat trafik cheklanmagan tarmoqlarda yuklab olish</string>
+    <string name="offline_pending">Navbatda · %1$s</string>
+    <string name="offline_downloading">Yuklab olinmoqda · %1$d%% · Pauza qilish uchun bosing</string>
+    <string name="offline_available">Yuklab olish · %1$s</string>
+    <string name="offline_installed">Yuklab olindi · %1$s · Olib tashlash uchun bosing</string>
+    <string name="offline_paused">Pauza qilindi · Davom ettirish uchun bosing</string>
+    <string name="offline_failed">Yuklab olib boʻlmadi · Qayta urinish uchun bosing</string>
+    <string name="offline_remove">%1$s paketi bu qurilmadan olib tashlansinmi?</string>
+    <string name="offline_detecting">Til aniqlanmoqda…</string>
+    <string name="offline_fetching">%1$s yuklab olinmoqda · %2$d%%</string>
+    <string name="offline_pack_failed">%1$s paketini yuklab olib boʻlmadi. Internet aloqasini tekshirib, qayta urinib koʻring.</string>
+    <string name="offline_need_wifi">Bu tilni yuklab olish uchun trafik cheklanmagan tarmoqqa ulaning.</string>
+    <string name="offline_missing_language">Bu tilda nutqni tanish imkoni yoʻq: %1$s.</string>
+    <string name="offline_unidentified">Tilni aniqlab boʻlmadi. Tilni qoʻlda tanlang.</string>
+    <string name="offline_no_speech">Nutq aniqlanmadi. Tilni qoʻlda tanlab koʻring.</string>
+
+    <string name="live_transcript_listening">Tinglanmoqda… Gapirayotganingizda koʻrsatiladigan matn shu qurilmada qoladi.</string>
+    <string name="live_transcript_unavailable">Yozib olish paytida matnni koʻrsatib boʻlmaydi. Audioni yozib olishingiz mumkin.</string>
+    <string name="voice_send_as_text">Matn qilib yuborish</string>
+    <string name="voice_send_audio">Audio yuborish</string>
+    <string name="voice_text_send_failed">Matnni yuborib boʻlmadi. Yozuvdan hali ham foydalanishingiz mumkin.</string>
+
+
+    <string name="voice_transcribe">Matnga aylantirish</string>
+    <string name="voice_transcript_title">Ovozli xabar matni</string>
+    <string name="voice_transcript_collapse">Matnni yigʻish</string>
+    <string name="voice_transcript_auto">Tilni aniqlash</string>
+    <string name="voice_transcript_detected">Aniqlangan til: %1$s</string>
+    <string name="voice_transcript_downloading">Ovozli xabar yuklab olinmoqda…</string>
+    <string name="voice_transcript_running">Ovozli xabar shu qurilmada matnga aylantirilmoqda…</string>
+    <string name="voice_transcript_failed">Bu ovozli xabarni matnga aylantirib boʻlmadi.</string>
+</resources>

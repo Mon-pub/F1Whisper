@@ -12,9 +12,7 @@ import kotlin.test.assertTrue
  * **The defect.** The burn lived in `updateOutgoingMessageState`, the wrapper. F5-02/F5-06 correctly moved group
  * completion off premature queue dispatch onto real CSP/reflection acceptance, and the corrected group path calls the
  * lower-level `applyOutgoingStateTransition` directly so it can persist state, server timestamp, forward-security mode
- * and countdown as one write. That was right, and it stepped past the wrapper-only side effect. In the supplied trace,
- * group message 3474 was reflected, acknowledged by every recipient, and then played back by its own sender; the 1:1
- * control in the same log, message 999, burned as intended.
+ * and countdown as one write. Bypassing the wrapper allowed the sender to replay an acknowledged group message.
  *
  * **What is executable here.** The decision itself, exhaustively: it is a pure function over a state and two counts,
  * with no Android imports. That includes the case the review singles out, a non-notes group with intended recipients
